@@ -1,0 +1,452 @@
+Q01. What is selenium ?
+Ans. Selenium is test atomation suite that automating web based appliction.
+     It support multiple languages, platform and browser.
+	 
+Q02. What are different type of selenium?
+Ans. Selenium RD, Selenium RC, Selenium grid, Selenium Ide.
+
+Q03. What are some advantages of selenium?
+Ans. 1] Selenium is open source and automation tool.
+     2] It support multiple languages and browser for testing.
+     3] Using selenium IDE non programmer also write test script.
+
+Q.4. What are some limitations of selenium?
+Ans. 1] Desktop appliction and web services cannot automate in selenium.
+     2] In selenium we write test script we have knowledge about 
+	    programming knowledge.
+     3] If we want to perfome task like logging [log4j], testing framework
+        reading data from external file. We have to add external file and
+        libraries.
+
+Q.5. Which all browsers/drivers are supported by Selenium 
+     Webdriver?
+Ans. chromedriver, firefoxdriver, internetdriver, e.t.c.
+
+Q.6. Can we test APIs or web services using Selenium webdriver?
+Ans. We cannot automate api or web services.
+
+Q.7. What are the testing type supported by Selenium WebDriver?
+Ans. functional and regressional type support in Selenium WebDriver.
+
+1] findWebElement
+2]  // convert webdriver object into TakesScreenshot interface 
+    TakesScreenshot ts = (TakesScreenshot) driver;
+	//capture the screenshot and store temporary file
+    File sourcrFile = ts.getScreenshotAs(OutputType.File);
+	//create new file which we store parmanently
+	File targertFile = new File("File path");
+	//move to sourcrFile to targertFile
+	sourcrFile.renameTo(targertFile);
+	
+	
+	WebElement drpDown = driver.findWebElement(By.xpath("xpathId"));
+	Select select = new Select(drpDown);
+	select.SelectByVisibileText("India");
+	select.SelectByValue("india");
+	select.SelectByIndex(5);
+	
+	WebElement drpDown = driver.findWebElement(By.xpath("xpathId"));
+	S.O.P.(drpDown.isSelected());
+	
+	WebElement drpDown = driver.findWebElement(By.xpath("xpathId"));
+	S.O.P.(drpDown.isDisplyed());
+	
+	Boolean dropPresent = driver.findWebElement(By.xpath("xpathId")).isEnabled();
+	
+	driver.findElement() -> 1] It find only single webElement.
+	                        2] If element not found it gives nosuchelement exception.
+							3] return type is WebElement.   
+	
+	driver.findElements() -> 1] It find list of webElement.
+	                         2] If element not find it gives blank list.
+							 3] return type List<WebElement>
+							 
+	implicitlyWait 
+    --------------
+    1] 	implicitlyWait apply for all web element in web page.
+	driver.manage().timeouts().implicitlyWait(Duration.OfSeonds(10));
+	2] explicitlywait apply for specific webelement.
+	WebDriverWait wait = new WebDriverWait(driver);
+	wait.until(ExpectedConditions.presentOfElementLocated());
+	
+Actions action = new Actions (driver);
+WebElement dragElement = driver.findElement(By.xpath(""));
+WebElement dropArea = driver.findElement(By.xpath(""));	
+action.dragAndDrop(dragElement,dropArea).build().perfome();
+
+JavascriptExecutor js = ((JavascriptExecutor) driver;
+js.executeScript("{java script code}");
+
+Alert alert = driver.switchTo().alert();
+alert.accept();
+alert.dismiss();
+alert.getText();
+alert.sendKeys();
+-------------------------------------------------------------------------
+        Practice
+-------------------------------------------------------------------------
+<Suite name = "testsuite">
+<test name = "Sample test"/>
+<parameter name ="a" value ="Welecome"/>
+<Classes>
+<Class name = "parameterization.test1"/>
+</Classes>
+</test>
+</Suite>
+
+public class A {
+
+@Parametrs("a")
+@Test()
+public void main(String s)
+{
+ s.o.p.("The value from xml file :"+s);
+}
+}
+
+@Test(dataProvider()="users")
+public void loginTest(String uname, String pwd)
+{
+    driver.get("url");
+	driver.findElement(By.name("username")).sendKeys("deshmukhabhijeet332@gmailcom");
+	driver.findElement(By.name("password")).sendKeys("Abhijeet@123");
+	driver.findElement(By.id("loginbtn")).click();
+}
+
+
+@DataProvider(name="users")
+public String [][[] loginData()
+{
+   String data [][] = {{ "admin" , "admin123"} , {"admin1" , "admin1234"}};
+   return data;
+}
+
+TestNG Listeners
+1. onTestFailure - it take screenshot when test fails.
+2. onTestStart - log before start.
+3. onTestSuccess - when test pass mark success.
+4. onTestSkipped - skipp this test
+5. onStart / onFails - before / after test class.
+
+@Test(dependsOnMethods={"userInfo"})
+
+@Test(priority=1)
+
+@Test
+@BeforeMethode @AfterMethode
+
+public class CrossBrowserTest {
+
+WebDriver driver = null;
+
+@Parameters("browsers")
+@Test()
+public void launchBrowser(String br)
+{
+
+}
+
+<Suite name = "parallelTesting" parallel = "tests" thread-count = "5">
+
+<test name ="FireFoxTest">
+<parameter name ="browser" value = "firefox"/>
+    <classes>
+	    <class name ="parallel.CrossBrowserTest"/>
+	</classes>
+</test>
+
+<test name ="ChromeTest">
+<parameter name ="browser" value = "chrome"/>
+    <classes>
+	    <class name ="parallel.CrossBrowserTest"/>
+	</classes>
+</test>
+
+<test name ="EdgeTest">
+<parameter name ="browser" value = "edge"/>
+    <classes>
+	    <class name ="parallel.CrossBrowserTest"/>
+	</classes>
+</test>
+</Suite>
+
+@Test(inovationCount=5)
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.executeScript("window.scrollBy(0,500)");
+
+WebElement element = driver.findElement(By.id("title"));
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.executeScript("arguments[0].scrollIntoView();",element );
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.executeScript("document.getElementById('Login').value=Abhijeet");
+
+WebDriverWat wait = new WebDriverWait(driver,10);
+Alert alert = wait.until(ExpectedConditions.alertIsPresent());
+alert.authenticateUsing (new UserAndPassword ("username","password"));
+
+@Test (groups={"sanity"})
+
+<groups>
+<run>
+<include name ="sanity"/>
+<exclude name ="smoke"/>
+</run>
+</groups>
+}
+
+--------------------------------------------------------------------------
+              Practice - 2
+--------------------------------------------------------------------------
+
+JavascriptExecutor js = (( JavascriptExecutor) driver;
+js.executeScript("window.scrollBy(0,500);");
+
+JavascriptExecutor js = ((JavascriptExecutor) driver;
+js.executeScript("argument[0].scrollIntoView();" element);
+
+js.executeScript("document.getElementById('Login').value("Abhijeet)");	
+
+
+<Suite Name= "testSuite"/>
+<test name = "SampleTest"/>
+<parameter name = "a" value ="welcome"/>
+<Classes>
+<Class Name = "parameteriztion.test1"/>
+</Classes>
+</test>
+</Suite>
+
+
+public class A {
+
+@Parameters("a")
+@Test()
+public void main(String s)
+{
+  S.O.P.("The Value from xml file : "+s);
+}
+
+}
+
+@DataProvider(name='users')
+public String [][] loginData()
+{
+   String data [][] = { {"admin", "admin123"} , {admin1 , "admin1234"} };
+   return data;                       
+}
+@Test(dataProvider="users")
+public void loginTest()
+{
+
+}
+
+@Test(dependsOnMethods={"pretsets"})
+
+@Test(priority=1)
+
+@Test(inovationCount=5)
+
+@Test(alwaysRun=true)
+
+JavascriptExecutor js = (JavascriptExecutor)driver;
+js.executeScript("window.scrollBy(0,500);");
+
+js.executeScript("arguments[0].scrollIntoView", element);
+
+js.executeScript("document.getElementById('Login').value="Abhijeet");
+
+in test script use @Test(groups={"Sanity"})
+In testng xml file 
+<groups>
+    <run>
+	   <include name = "Sanity"/>
+	   <exclude name = "Sanity"/>
+	</run>
+</groups>
+
+js.executeScript("arguments[0].click();",ele);
+
+Actions action = new Actions (driver);
+WebElement element = driver.findElement(By.id(""));
+action.doubleclick(element).biuld().perfome();
+
+action.contextClick(element).build().perfome();
+
+action.moveToElement(element).build().perfome();
+
+<Suite name = "testSuite">
+<test name = "sample test">
+<parameter name = "a" value = "welcome"/>
+<Classes>
+<Class name ="parameterization.test1"/>
+</Classes>
+</test>
+</Suite>
+
+<Suite name = "testSuite">
+<test name = "SampleTest">
+<parameter name = "a" value= "welcome"/>
+<classes>
+   <class name = "parameterization.test1"/>
+</classes>
+</test>
+</Suite>   
+
+
+public Class A {
+
+@Parameters("a")
+@Test()
+public void main(String s)
+{
+   S.O.P (s);// welcome
+}
+
+@Test (dataProvider="userData")
+public void loginData ()
+{
+   
+}
+
+
+@DataProvider(name=userData)
+public String [][] loginData ()
+{
+  String data[][] = {
+                     {"admin0", "admin1"}, {"admin12", "admin123"},
+					  {"admin1234", "admin12345"}
+                     };
+	return data;				 
+  
+}
+@DataProvider(name="users")
+public String [][] loginData()
+{
+     String data[][] = {
+	                     {"admin", "admin@123"},{"user","user@123"}
+	                   }
+					   return data;
+}
+
+@Test(dataProvider="users")
+public verifyLoginFunctionality(String name, String password)
+{
+   
+}
+
+
+use @Test (dependsOnMethods={"preTests"})
+@Test(priority=1)
+
+
+public class CrossBrowserTest  {
+@Parameters("browser")
+@Test()
+public void launchBrowser()
+{
+
+}
+}
+
+testng xml.
+
+
+<test name = "FireFoxTest">
+<parameter name = "browser" value ="FireFox"/>
+<Classes>
+<Class name ="parameterization.CrossBrowserTest"/>
+</Classes>
+</test>
+
+
+@Test(inovationCount=5)
+
+
+@Test(alwaysRun=true)
+
+
+JavascriptExecutor js = ((JavascriptExecutor) driver;
+js.executeScript("window.scrollBy(0,500);");
+js.executeScript ("arguments[0].scrollIntoView();" , element);
+js.executeScript("document.getElementById('Login').value=Abhijeet");
+
+WebDriverWait wait = new WebDriverWait(driver, 10);
+Alert alert = wait.until(ExpectedConditions.alertIsPresent());
+alert.authenticateUsing(new UserAndPassword("username", "password"));
+
+
+@Test(groups = {"sanity"})
+
+<groups>
+<run>
+<include name = "sanity"/>
+<include name ="smoke"/>
+</run>
+</groups>
+
+
+
+
+}
+
+test automation suite automating web based appliction
+support multiple languages, browser and platform.
+
+Grid, rc, webdriver, ide
+
+// *[contains (@name, 'user')]
+
+//*[contains (@name, 'user')]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+	  
+
+
+
+				  
+
+ 
+
+
+
+		
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+    	
+       

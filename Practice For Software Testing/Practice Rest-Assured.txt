@@ -1,0 +1,292 @@
+
+get request :
+
+given()
+.when()
+.get("https://api.example.com/users")
+.then()
+.statusCode(200);
+
+post request :
+
+given()
+   .header("Content-Type", "application/json")
+   .body("{\"name\":\"John\"}")
+.when()
+    .post("https://api.example.com/users")
+.then()
+     .statusCode(201);	
+	 
+check statusCode : 
+.then().statusCode(200);
+
+check response body :
+.then().body("name",equalTo("John));
+
+given()
+    .pathParam("id",2)// path parameter
+.when()
+    .get("/users/{id}")	
+	
+given()
+    .queryParam("page", 2)
+.when()
+    .get("/users")	
+	
+given()
+.headers("Authorization","Bearer Token123")
+
+given()
+.header("Content-Type", "application/json",
+        "Authorization", "Bearer token123")
+		
+.body("{\"name\":\"John\",\"age\":30}")		
+
+.given()
+.log().all()
+.when()
+.get("https://api.example.com")
+.then()
+.log()
+.all()
+
+.then().body("data[0].email",equalTo("abc@gmail.com"));
+
+String name = given()
+.when()
+     .get("/users/1")
+	 .then()
+	     .extract().path("name");
+		 
+given()
+     .auth().basic("username", "password")
+
+get token from api.
+use token in header
+.header("Authorization", "Bearer "+token)	 
+
+________________________________________________________________________
+ Practice - 2
+________________________________________________________________________
+
+given()
+   .when()
+        .get("https://api.example.com/users")
+	.then()
+        .statusCode(200)
+
+given()
+     .header("Content-Type", "application/json")
+	 .body("{\"name\":\"John\"}")
+.when()
+     .post("https://api.example.com/users")
+.then()
+      .statusCode(201);
+
+.then().statusCode(201);
+
+.then().body("name",equalTo("Abhijeet"));
+
+given()
+    .pathParam("id", 2)
+.when()
+    .get("/users/{id}");
+
+given()
+    .qiuryParam("page",2)
+.when()
+    .get("/users");
+
+given()
+     .header("Authorization", "Bearer token123")
+
+given()
+     .header("Content-Type", "application/json",
+             "Authorization", "Bearer token123")	 
+			 
+.body("{\"name\":\"John\",\"age\":30}")
+
+.given().log().all()
+.when().get("https://api.example.com")
+.then().log().all();
+
+.then().body("data[0].email", equalTo("abc@gmail"));
+
+String name = given()
+.when()
+      .get("/users/1")
+.then()
+      .extract().path("name");
+
+given()
+    .auth().basic("username", "password")
+
+first we use token
+send use this token in header
+
+.header("Authorization", "Bearer" +token)
+
+________________________________________________________________________
+Practice
+________________________________________________________________________
+
+given()
+ .when()
+   .get("https://api.example.com/users")
+ .then()
+    .statusCode(200);
+
+given()
+     .header("Content-Type", "application/json")
+     .body("{\"name\":\"John\"}")
+.when()
+     .post("https://api.example.com/users")
+.then()
+     .statusCode(201);
+
+
+.then()
+   .statusCode(201);
+
+.then().body("name", equalTo("John"));
+
+
+given()
+    .pathPara("id",2)
+.when()
+    .get("/users/{id}");
+	
+given()
+    .qiuryParam("page",2)
+.when()
+    .get("/users");
+
+
+given()
+   .headers("Authorization","Bearer Token123")
+
+
+given()
+   .headers("Content-Type", "application/json",
+            "Authorization", "Bearer Token123")
+			
+.body("{\"name\":\"John\",\"age\":30}")
+
+given()
+    .log().all()
+.when()
+    .get("https://api.example.com")	
+.then()
+     .log().all()
+
+then()
+    .body("data[0].name",equalTo("John"));
+	
+String name = given()
+               .when()
+               .get("/users/1")
+         then()
+            .extract().path("name");
+
+
+given()
+   .auth("username", "password")
+   
+   
+get token from api
+use taken in header
+
+'headers("Authorization", "Bearer"+token)
+
+
+   
+   
+   
+			
+	
+	
+
+	 
+			
+			
+			
+
+
+   
+	
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+     			 
+	 
+	 
+	 
+	 
+	 
+	 
+	 
+	 
+	 
+	 
+	 
+
+
+
+	
+
+
+	
+	
+	
+
+
+	  
+	 
+
+
+
+
+
+		
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	

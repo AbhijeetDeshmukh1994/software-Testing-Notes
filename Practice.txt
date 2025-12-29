@@ -1,0 +1,393 @@
+                              
+							  Practice 1
+---------------------------------------------------------------------------------
+WebElement submitElement= driver.findElement(By.xpath("");
+
+submitElement.submit();
+
+List<String> windowIds = driver.getWindowHandles();
+
+for(windows:windowIds)
+{
+  driver.switchTo().window(windows);
+  break;
+}
+
+driver.switchTo().frame();//frameindex/frameId/frameName
+
+driver.navigate().forward();
+driver.navigate().backward();
+driver.navigate().refresh();
+
+driver.manage().window().maximize();
+
+String fetchText = driver.findElement(By.xpath("")).getText();
+S.O.P.(fetchText);
+
+String attributeName = driver.findElement(By.xpath("")).getDomAttribute();
+S.O.P.(attributeName);
+
+driver.manage().deleteCoockies();
+
+driver.window().timeOuts().implicitlyWaits(Durations.OfSeconds(10));
+
+It waits only specific webelement. It have some conditions
+WebDriverWait wait = new WebDriverWait(10, driver);
+wait.until(ExpectedCondition.ElementToBeClickable(By.id("submitBtn")));
+
+WebElement element =driver.findElement(By.xpath(""));
+Actions action = new Actions(driver);
+action.doubleClick(element).build().perfome();
+
+WebElement element =driver.findElement(By.xpath(""));
+Actions action = new Actions(driver);
+action.contextClick(element).build().perfome();
+
+WebElement element =driver.findElement(By.xpath(""));
+Actions action = new Actions(driver);
+action.moveToElement(element).build().perfome();
+
+String url = driver.getCurrentUrl();
+S.O.P.(url);
+
+driver.getTitle();
+
+driver.getPageSource();
+
+using linkText and partiallinkText
+
+using tagName() locator
+
+Lis<WebElement> ele = driver.findElements(By.tagName("a");
+S.O.P.(ele.size());
+
+NoSuchElementException, NoSuchWindowException, NoSuchFrameException, e.t.c.
+
+TakeScreenShot ts = (TakeScreenShot)driver;
+File sourceFile = ts.getAsScreenshot(OutputType.file);
+File targetFile = new File("path");
+sourceFile.renameTo(targetFile);
+
+WebElement drpDown = driver.findElements(By.xpath("");
+Select select = new Select(drpDown);
+select.selectByVisibleText("India");
+Select.selectByValue("india");
+Select.selectByIndex(0);
+
+WebElement drpDown = driver.findElements(By.xpath("");
+Syso(drpDown.isSelected());
+
+driver.findElements(By.xpath("").isDisplayed();
+
+driver.findElements(By.xpath("").isEnabled();
+
+driver.FindElement() ->1] It gives single WebElement.
+                       2] If WebElement not found it give nosuchelementexception
+driver.FindElements() -> 1] It gives List of WebElement.	
+                         2] If WebElement not found it give empty list.
+
+implicitlyWait() ->1] It apply all webelement.
+                   2] It wait before  nosuchelementexception
+explicitlyWait() ->1] It apply only specific webelement.
+                   2] It apply some conditions.
+
+Actions action = new Actions(driver);
+action.dragAndDrop(sourceElement, targetElement).build().perfome();
+
+Javascript js =((Javascript) driver);
+js.executeScript.("{java script code}");
+
+Alert alert = driver.SwitchTo().alert(); 	
+alert.accept();
+alert.dismiss();
+alert.getText();
+alert.sendKeys();
+
+Page object model is design pattern use foe selenium.
+Create the separate class each pages for the application.
+Inside the each classes WebElement and Methode.
+This methode perfome the actions. In test script this methode 
+we have to called and start the testing.
+
+
+It is easy to update.
+Code repeat multiplate time.
+Improve test readable.
+Easy for debug.
+Structure is modular
+Easy integrate with testng, maven and data driven 
+
+testng xml:
+
+				<Suite name ="testsuite"/>
+				<test name ="sampletest"/>
+				<parameter name ="a" value="welcome"/>
+				<classes>
+				<class namet="package.className"/>
+				</classes>
+				</test>
+				</Suite>
+				
+class public parameterDemo{
+@Parameters("a")
+@Test()
+public void main(String s)
+{
+   syso("parameter value : "+s);
+}
+
+ @Test(dataProvider="users")
+ public void loginTest(String uname, String pwd)
+          {
+             driver.get("browser url");
+             driver.findElement(By.xpath("username").sendKeyes(uname);
+             driver.findElement(By.xpath("password").sendKeyes(pwd);				 
+             driver.findElement(By.xpath("button").Click();	
+          }				
+				
+	@DataProviders(name="users")		   
+	public String[][] loginData()
+	{
+	 String data [][] ={{"admin","admin123"},{"admin1","admin1234"},{"admin2","admin1234"}};
+	 return data;
+	}
+	
+	
+onTestFailure()
+onTestSuccess()
+onTestSkipped()
+onTestStart()
+ontStart/onFinish
+
+@Test(dependsOnMethods={"preTests"})	
+
+@Test(priority=1)
+
+public class CrossBrowserTest{
+WebDriver driver;
+
+@Test()
+public void launchBrwoser(String br)
+{
+   if(br.equals("firefox"))
+   {
+       WebDriverManager.fireFoxDriver().setup();
+	   driver = new FirefoxDriver();
+   }
+   else if (br.equals("chrome"))
+   {
+       WebDriverManager.ChromeDriver().setup();
+	   driver = new ChromeDriverDriver();
+   } else if (br.equals("internetexplorer"))
+   {
+      WebDriverManager.ieDriver().setup();
+	   driver = new InternetExplorerDriver();
+   }
+   
+   driver.get("url");
+}
+
+TestNg Xml :
+   <suite name = "parallelTesting" parallel="tests" thread-count="5"/>
+	   <test Name="FireFoxTest">
+	   <parameter Name="browser" value ="firefox"/>
+	   <classes>
+	   <class Name="packageName.className"/>
+	   </classes>
+	   </test>
+	   
+	   
+	 <test Name="InternetExplorerDriverTest">
+	   <parameter Name="browser" value ="internetExplorer"/>
+	   <classes>
+	   <class Name="packageName.className"/>
+	   </classes>
+	   </test>   
+	   
+	   
+	   <test Name="ChromeTest">
+	   <parameter Name="browser" value ="chrome"/>
+	   <classes>
+	   <class Name="packageName.className"/>
+	   </classes>
+	   </test> 
+   
+@Test(inovatioCount=5)
+
+@Test(alwaysRun=true)
+
+JavascriptExecutor js = ((JavascriptExecutor, driver);
+js.executeScript("window.scrollByBy(0,500)");
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.executeScript("arguments[0].scrollIntoView()"element);
+
+JavascriptExecutor js =(JavascriptExecutor) driver;
+js.executeScript("document.getElementId('Login').value=Abhijeet");
+
+@Test(groups={"Sanity"})
+@Test(groups={"Smoke"})
+<groups>
+<run>
+<include name = "Sanity"\>
+<exclude name = "Smoke"\>
+</run>
+</groups>
+
+ WeElement element = driver.findElement(By.xpath("loginbtn");
+ JavascriptExecutor js = (JavascriptExecutor) driver;
+ js.executeScript("arguments[0].click()",element)
+ 
+ ------------------------------------------------------------------------------
+                                Practice 2
+-------------------------------------------------------------------------------								---------------------
+@Test(dataProvider='users')
+public void loginTest()
+{
+
+}
+
+
+@DataProviders(name="users")
+public String[][] loginData()
+{
+    String [][] ={ {"admin", "admin123"},
+	        {"admin1", "admin1234"}
+			};
+			
+			return data;
+	
+	}
+}
+
+
+@Parameters("browsers")
+
+<parameter name = "browser"  value= "Chrome"/>
+
+
+@Test(invocationCount=5)
+
+@Test(alwaysRun=true)
+
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.excuteScript("window.scrollBy(0,500);");
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.executeScript("arguments[0].scrollIntoView();",element);
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.excuteScript("get.ElementById('Login').value=Abhijeet");
+
+WebDriverWait wait = new WebDriverWait(driver, 10);
+Alert alert = wait.until(ExpectedCondition.alertIsPresent());
+alert.authenticateusing( new UserAndPassword ("username", "password"));
+
+@Test(groups={"Sanity"})
+
+<groups>
+    <run>
+	    <include name = "sanity"/>
+        <exclude name = "smoke"/>
+    </run>
+</groups>
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.excuteScript("arguments[0].click();"element);	
+
+
+pm.test("response is 200",function() {
+pm.response.to.have.status(200);
+});
+
+
+pm.test("Status code is 200", function() {
+pm.response.to.have.status(200);
+});
+
+pm.test("status code is 200", function() {
+pm.response.to.have.status(200);
+});
+
+pm.test("Statues code is 200", function() {
+pm.test.response.to.have.status(200);
+});
+
+pm.test("Satus code is 200", function() {
+pm.test.response.to.have.status(200);
+});
+
+pm.test("Status code is 200", function() {
+pm.response.to.have.status(200);
+});
+
+pm.test("Status code is 200", function() {
+pm.response.to.have.status(200);
+}):
+
+p-m.test("Status code is 200", function() {
+pm.response.to.have.status(200);
+});
+
+pm.test("Status code is 200", function() {
+pm.response.to.have.status(200);
+});
+
+
+1] send get request get response id use that response id to next request
+2] save it usetId 
+   let response = pm.response.json();
+   pm.environment.set("userId", response.userId);
+3] {{userId}} next response.
+
+--------------------------------------------------------------------------
+
+1] send get request get user Id use that get user id next response.
+2] save userId
+   let jsonData= pm.response.userId();
+   pm.environment.set("userId", jsonData.userId); 
+3] use {{userId}} next response  
+
+let jsodData = pm.response.json();
+pm.expect(jsonData.name).to.equal("Abhijeet");
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.equal("Abhijeet");
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.equal("Abhijeet");
+
+let jsonDat = pm.responsejson();
+pm.expect(jsonDat.name).to.equal("Abhijeet");
+
+
+let jsonData = pm.response.json();
+pm.expect(jsonDat.name).to.be.above("String");
+pm.expect(jsodData.age).to.be.above(0);
+
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.be.above("String");
+pm.expecdt(jsonData.name).to.be.above("String");
+
+pm.expect(jsonData.fruits).to.inlude("banana");
+
+pm.expect(jsodData.fruits).to.include("banana");
+
+pm.test("Valiudate schema", function() {
+pm.response.to.have.jsonSchema(schema);
+});
+
+
+pm.environment.set("token", res.json());
+
+
+
+
+------------------------------------------------------------------------------------------------
+ 
+
+
+
+

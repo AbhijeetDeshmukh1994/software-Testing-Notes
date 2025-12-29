@@ -1,0 +1,119 @@
+
+1. variable programe :
+
+let browser = "firFox"; // change any time
+const version = 2.40; // not change
+console.log(browser, version); // chrome 1.40
+
+2. datatype programe :
+
+let Name = "Abhijeet";
+let numbers = 123;
+let active = true;
+let nothing = null
+let unidentified;
+console.log(Name,numbers,active,nothing,unidentified);
+
+3. array programe :
+
+let fruits = ["apple", "orange", "grapes", "papai"];
+console.log(fruits); //["apple", "orange", "grapes", "papai"]
+console.log(fruits[1]); // orange
+
+for(f of fruits)
+{
+   console.log(f); //apple, orange, grapes,papai
+}
+
+4. arrayMethods programe:
+
+let numbers = [1,2,3,4];
+numbers.push(5);
+console.log(numbers);[1,2,3,4,5]
+
+let even = numbers.filter(n=> %2 ===0);
+console.log(even);  // 2,4
+
+arrowFunctions programe:
+
+const add = (a,b) => a+b;
+console.log(add(2,3));//5
+let Name = "Abhijeet";
+console.log(Name); //Abhijeet
+
+function programe :
+
+function greet (name)
+{
+     return "Hello "+name;
+}
+console.log(greet("Abhijeet"));	
+
+IfElse programe:
+
+let score = 80;
+
+if(score>80)
+{
+  console.log("Excellet");
+}
+else if (score >=50)
+{
+   console.log("pass");
+}
+else
+{
+   console.log("fail");
+}
+
+Loop programe :
+// for loop
+for (let i=1; i<=3; i++)
+{
+    console.log("Test Case "+i);
+}
+
+// while loop
+
+let x=1;
+while (x<=3)
+{
+    console.log("Step : "+x);
+    x++;
+}
+
+objects programe :
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

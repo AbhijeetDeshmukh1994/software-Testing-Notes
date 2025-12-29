@@ -1,0 +1,60 @@
+Java,maven,git is required run our automation project.
+But don't know about this three.
+Java,maven,git install in our local machine gives path to the jenkins.
+
+Q1. How to give Java,maven,git path?
+Ans. 1] Go to 'manage' the go 'tools'. Yo can see multiple section. 
+     2] Install git, maven and jdk give it the path.
+	 3] Then 'save' button.
+	 
+Click 'NewItem' Give the 'ecommerece' click 'maven project' later press
+'OK' button.
+
+Later it go description fill details. go to 'source code management'.
+
+Select 'git' provide url git hub project 
+url "https://github.com/AbhijeetDeshmukh1994/open_cart_v1.git"
+
+Go to 'Build' inside 'Goals and options' give the write maven command 
+'test' 
+
+Go to 'Build Settings' give the group of email 
+
+Then click 'apply' and 'save' button.
+
+If we want to run the project click on 'Build Now'.
+Click on console output.
+
+Q2. Suppose we have code in our local machine how run it in jenkins?
+Ans.  Click 'NewItem' Give the 'OpenCartLocalProject' click 
+      'maven project' later press'OK' button.
+	  
+	  Later it go description fill details. go to 'source code management'.
+	  select default 'none'.
+	  
+	  Go to 'Build' inside
+      Root POM give the full path "D:\WorkSpace\open_cart_v1\pom.xml"
+	  'Goals and options' give the write maven
+	  command 'test' 
+	  
+	  Then click on the save.
+	  
+	  Then click 'build now' and execute.
+	  
+Q3. 3 different ways run our project jenkins.
+Ans. Devops side running jenkins.
+     In testing envirement I want running jenkins in the browser 
+	 from my local machine.
+     In testing side jenkins can we run local project?
+     No, Because jenking install devops envirement that why we not
+     run local project in testing envirements. Git hub repositary project
+     path command on save on devops envirement but local machine does not
+     their thats why we have run local machine project.	 
+	 
+	  
+	  
+	  
+ 
+
+	 
+	 

@@ -1,0 +1,281 @@
+imp.Q1. What is an API?
+Ans: API helps two applications talk to each other. Like a waiter taking 
+     your order to the kitchen and bringing back food.
+
+imp.Q2. What is Postman?
+Ans: Postman is a tool where we test APIs manually — we send a request 
+     and check the response.
+
+imp.Q3. What is a GET request?
+Ans: GET is used to read or get data from the server. Like reading your 
+     profile info.
+
+imp.Q4. What is a POST request?
+Ans: POST is used to send new data to the server. Like creating a new 
+     user.
+
+imp.Q5. What is the difference between GET and POST?
+Ans:
+
+GET → Get data (read only)
+POST → Send new data (create something new)
+
+imp.Q6. What do you check in a GET request response?
+Ans:
+
+Status code = 200
+Response body has correct data
+Headers are correct
+Response time is fast
+
+imp.Q7. What is status code 200 / 201 / 400 / 401 / 500?
+Ans:
+
+200 → Success
+201 → Created
+400 → Bad Request
+401 → Unauthorized (token missing or wrong)
+500 → Server error
+
+imp.Q8. How do you validate status code in Postman?
+
+pm.test("Status code is 200", function () {
+  pm.response.to.have.status(200);
+});
+
+imp.Q9. How to capture a value from one API and use in another 
+        (API chaining)?
+Ans:
+
+Send first API
+Get userId from response
+
+Save it userId→
+let jsonData = pm.response.json();
+pm.environment.set("userId", jsonData.userId);
+
+Use {{userId}} in next API
+
+imp.Q10. How to validate specific field in response?
+Ans. 
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.eql("Abhijeet");
+
+* Authorization
+imp.Q11. What is Bearer Token?
+Ans: Bearer Token means keys it says who you are. Like a visitor pass.
+
+imp.Q12. Where do we use the token in Postman?
+Ans:
+Go to → Authorization tab → Choose Bearer Token → Paste token
+
+* Pre-request and Test scripts
+imp.Q13. What is a pre-request script?
+Ans: Code that runs before the API call. Like generating a token or 
+     setting a random ID.
+
+imp.Q14. What is a test script in Postman?
+Ans: Code that runs after the API. We use it to validate things like 
+     status code, response body, etc.
+
+Q15. How to check if array has a value?
+Ans. 
+let jsonData = pm.response.json();
+pm.expect(jsonData.fruits).to.include("banana");
+
+imp.Q16. What is JSON?
+Ans: JSON is data format. Javascript object notation. client and server
+     talk to each other in json formate.
+	 It looks like:
+
+{
+  "name": "Abhi",
+  "age": 30
+}
+ 
+Q17. How do you check response headers in Postman?
+Ans: Headers give extra info like type of data.
+
+✅ To check header:
+pm.test("Check Content-Type", function () {
+  pm.response.to.have.header("Content-Type");
+});
+
+🍪 Q18. How do you check cookies in API response?
+Ans: Cookies are small data (like login info) saved after API call.
+
+pm.test("Check if cookie 'session' exists", function () {
+pm.expect(pm.cookies.has('session')).to.be.true;
+});
+
+imp.Q19. How do you check data type and field values in JSON?
+Ans:
+Check 1: Data type
+
+Name → string
+Age → number
+Active → boolean
+
+Check 2: Field values
+
+Age should not be negative
+Name should not be empty
+
+✅ Example:
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.be.above("string");
+pm.expect(jsonData.age).to.be.above(0);
+
+imp.Q20. How do you check array contains specific value?
+Ans:
+If API returns:
+
+{ "fruits": ["apple", "banana", "mango"] }
+
+✅ To check if “banana” is present:
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.fruits).to.include("banana");
+
+imp.Q21. How to validate specific JSON fields in response?
+Ans: Check each field value.
+
+Example:
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.equal("Abhijeet");
+pm.expect(jsonData.age).to.equal(30);
+pm.expect(jsonData.isActive).to.equal(true);
+
+imp.Q22. What is JSON Schema? What is JSON Schema validation?
+
+Ans:
+JSON Schema = Rulebook
+→ Which keys should be there
+→ What type of data (number, string)
+
+JSON Schema Validation = Check if JSON response follows the rules
+
+Example Schema:
+
+const schema = {
+  type: "object",
+  properties: {
+    name: { type: "string" },
+    age: { type: "number" },
+    isActive: { type: "boolean" }
+  },
+  required: ["name", "age", "isActive"]
+};
+
+pm.test("Schema is valid", function () {
+pm.response.to.have.jsonSchema(schema);
+});
+
+Q23. What is the use of Pre-request and Test Scripts in Postman?
+Ans:
+
+Pre-request script → runs before API call
+(e.g., create token, set time, random data)
+
+Test script → runs after API call
+(e.g., check status code, data, cookies)
+
+Q24. Why we write pre-request/test scripts at different levels?
+Ans:
+To avoid repeating same code again and again.
+✅ Collection level → common for all APIs
+✅ Folder level → common for group of APIs
+✅ Request level → only for one API
+
+imp.Q25. What are different types of variables in Postman?
+Type	             Where Used
+----                 ----------
+Global	           Everywhere
+Environment	       For Dev, QA, Prod
+Collection	       Only in 1 collection
+Local	           Inside one request
+Data	           From CSV file in runner
+
+🛠️ Q26. Where can we create variables in Postman?
+Type         	Create From
+----            ------------
+Global	      ⚙️ Settings > Globals
+Environment	  ⚙️ Settings > Environments
+Collection	  Edit collection > Variables tab
+Local	      Write inside Pre-request script
+Data	      From Runner → upload CSV/JSON file
+
+imp.Q27. Use of global, environment, collection, and local variables?
+Type	        Scope	                  Best Use Case
+----           -------                    --------------
+Global	      Everywhere	          Common value used in all APIs
+Environment	  Dev / QA / Prod	      Switching between environments
+Collection	 One collection only	  Project-specific variables
+Local	     One API only	          Temporary or one-time use
+
+Q28. How to delete (unset) a variable in Postman?
+       Environment variable:
+
+pm.environment.unset("token");
+
+Global variable:
+
+pm.globals.unset("base_url");
+
+Q29. How to access variable values in script?
+Variable Type	Code
+Any variable	pm.variables.get("key")
+Environment	    pm.environment.get("key")
+Global	        pm.globals.get("key")
+Collection	    pm.collectionVariables.get("key")
+Local	        pm.variables.get("key")
+
+imp.Q30. What is API Chaining?
+Ans:
+
+Using output of 1st API in the 2nd API.
+Step:
+POST → Create user
+Response: "userId": 101
+
+In Tests tab:
+
+let res = pm.response.json();
+pm.environment.set("userId", res.userId);
+GET → Use {{userId}} in 2nd request
+
+imp.Q31. How to capture API response and use in another request?
+Ans:
+✅ After first API → Capture value:
+
+let res = pm.response.json();
+pm.environment.set("token", res.token);
+✅ In next API → Use {{token}} as a variable.
+
+Q32. API Chaining Flow in Simple Steps
+Step	Action	                     Example
+1	Send 1st API	                POST /createUser
+2	Capture value in Test script	Save userId
+3	Use value in next API	        GET /getUser/{{userId}}
+
+imp.Q33. What is Authorization in API?
+Ans:
+Server wants proof (token) that you are allowed.
+If token is missing → 401 Unauthorized
+With token → API works
+
+✅ Use in Postman:
+Go to Authorization tab → Select "Bearer Token" → Paste token
+
+imp.Q34. What is OAuth 2.0?
+Ans:
+OAuth gives access to secure APIs without sharing your password.
+
+In Postman:
+
+Go to 'Authorization tab'
+Choose 'OAuth 2.0'
+Click "Get New Access Token"
+Use token in API

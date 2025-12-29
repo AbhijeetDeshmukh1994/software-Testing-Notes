@@ -1,0 +1,14 @@
+01] Tell me about yourself?
+02] Tell about your framework.
+03] Which are diff. testng anootations used.
+04] Bdd perspective data provider 
+05] What is maven?
+06] How handle dynamic dropdown(AutoDropDown)?
+07] What is page object model.
+08] Where you use configuration file in framework? 
+09] What is diff src/main/java vs src/test/java?
+10] Where you keep step defination?
+11] How you read code from properties file?
+12] What is hooks class in bdd?
+13] What is test runner file?
+14] I want run smoke test run feature file how I trigger?

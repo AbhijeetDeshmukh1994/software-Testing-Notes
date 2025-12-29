@@ -1,0 +1,878 @@
+SECTION 1 — STLC, SDLC, Agile
+
+Q.1. Can you explain STLC in your own words?
+Ans. 
+		* STLC means software testing life cycle.
+		* In this process plans test, write test, execute test, 
+		  find defect, retest and close testing.
+		* That process help us test the application step by step.
+
+Q.2. What are the phases of STLC?
+Ans.   
+     Requirement study, test planning, test case writing, 
+	 test enviromnent setup, test execution, defect reporting, 
+	 test closure
+
+Q.3. What is the difference between SDLC and STLC?	 
+Ans. 
+     * SDLC - 
+     1] SDLC means build the software.
+     2] In SDLC step Requirement, design, develop, testing, deployment.
+
+     * STLC - 
+     1] STLC means test the software.
+     2] In STLC step ruequirement, test planning, test writing, test
+        enviromnent setup, test execution, defect reporting, test closure.
+
+Q.4. How do you work in Agile?	
+Ans. 
+      * In agile we work 2 weeks sprint cycle.
+      * We study the ruequirement, write test case, execute them,
+        if any bug found I asign to developer and gives daily standup
+        call.
+
+Q.5. What is your role in Sprint Planning?	
+Ans. 	
+	 * We disuss the story, understand ruequirement, ask question, 
+	   check test effort, identify risks and give estimation for testing.
+
+Q.6. What is a user story? What are its parts?
+Ans. 	 
+     * user story means what feature wants.
+
+     * parts of user story
+       1] Title
+       2] Description
+       3] Acceptance Criteria
+       4] Priority
+       5] Story Points
+       6] Attachments
+
+Q.7. What is Definition of Done (DoD)?
+Ans. 
+    * Defination of done means task is consider to complete.
+
+    * Example
+       Complete code, testing complete, no critical bug, test cases 
+	 updated, review done. 
+	 
+Q.8. What is Definition of Ready (DoR)?	
+Ans. 
+    * Definition of Ready means story complete start work.
+
+    * requirement clear, Acceptance criteria written, Test data available,
+      No dependency, UI design available.
+
+					SECTION 2 — MANUAL TESTING
+					--------------------------	
+Q.1. How do you write test cases?
+Ans. 
+    * read the requirement understand the flow.
+	* write the test cases positive and negative scenario.
+	* Each test cases have steps, test data, test result, expected,
+	  and actual result.
+	  
+Q.2. What is a test scenario?
+Ans. 
+    * test scenario means what to test.
+    * It is high to test.
+
+Example : Verify login functionality with valid credential.
+
+Q.3. Test case vs Test scenario
+Ans. Test case - How to test.
+     Test scenario - What to test.
+	 
+	 Test scenario Example : 
+	   Verify login functionality with valid credential.
+	   
+	 Test Cases Example :
+	    Enter username → Enter password → Click login → Verify dashboard.
+
+Q.4. What types of testing have you done?
+Ans. I have done smoke testing, functional testing, retesting, regression 
+     testing, UI testing, API testing, and mobile testing.	
+
+Q.5. What is regression testing?
+Ans. Regression testing means testing old features again after new 
+     changes, to check nothing is broken.
+
+Q.6. What is retesting?
+Ans. Retesting means checking a defect again after developer fixes it.
+
+Q.7. Explain severity and priority with example.
+Ans. Severity means how big the problem is.
+     Priority means how fast it should be fixed.  
+
+		* High severity: App crashes
+		* High priority: Payment issue
+		* Low severity but high priority: Spelling mistake on homepage
+
+Q.8. Explain defect life cycle.
+Ans. Defect moves through these steps:
+     New → Assigned → In Progress → Fixed → Retest → Reopen or Closed.
+	 
+Q.9. How do you prepare a traceability matrix?
+Ans. I match each requirement with its test case.
+     This helps to check if all requirements are tested properly.	
+
+Q.10 How do you estimate testing effort?
+Ans. I check the complexity of the feature, number of test cases, testing 
+     time, regression need, and past experience. Then I give estimation 
+	 in hours or story points.	 
+	 
+Q.11 What is smoke testing?
+Ans. Check main functionality in initial stage.
+
+Q.12 What is functional testing?
+Ans. Check feature as per requirement working or not. 
+
+Q.13 What documents do you prepare in manual testing?
+Ans. I prepare test scenarios, test cases, test data, bug reports, 
+     and test summary reports.	 
+	 
+Q.14 What is acceptance criteria?
+Ans. 
+			AC means: What the feature should do.
+				  OR
+			AC means: The rules of the feature.
+			
+			AC = When I enter correct username and password, 
+			I should go inside the app.
+			
+Q15. How do you communicate defects to developers?
+Ans. I report the bug clearly with steps, screenshots, expected result, 
+     actual result, version, and test data.    
+	 I also discuss with the developer if needed.			
+     	 
+Q16. What do you do when you find a blocker?
+Ans. I immediately inform the team, raise the blocker in JIRA, share 
+     screenshots, and stop testing that module until it is fixed.	
+
+Q17. What is a test plan?
+Ans. A test plan explains what to test, how to test, what tools to use, 
+     who will test, risk, and timeline.
+
+Q18. What is a test summary report?
+Ans. It is a report we prepare at the end of testing. It includes 
+     what was tested, bugs found, bugs closed, pending items, and final 
+	 result.	 
+
+					SECTION 3 — AUTOMATION TESTING
+					------------------------------	
+Q.1. Explain your automation framework.
+Ans. 
+    My automation framework is based on Page Object Model.
+	I have separate folders for Pages, Test Classes, Utilities, Base Class,
+	and Config Files.
+	I use Selenium with Java, TestNG for execution, Maven for dependencies, 
+	and Extent Report for reporting. This setup makes tests easy to 
+	maintain, reusable, and clean.	
+
+Q2. What is Page Object Model (POM)?
+Ans. 
+     1] Page object model is design pattern in selenium.       
+     2] Each web page of the application is represent separate Java class.
+     3] All the elements [locators] and actions [methods] stored inside
+        the class for that web pages.
+     4] It helps maintaining and reuse the code.
+	 
+Q3. How do you handle dynamic XPath?
+Ans. I use functions like contains(), starts-with(), parent-child, and 
+     following-sibling to make flexible XPath.	 
+	 
+Example:
+//div[contains(text(), 'Login')]”
+
+Q4. Difference between implicit wait and explicit wait.
+Ans. 
+		* Implicit wait works for all elements.
+		* Explicit wait works only for one specific element.
+		* Explicit wait is more powerful.
+
+Q5. What is your locator strategy?
+Ans. 
+		I first try ID, then Name, then CSS selector, then XPath.
+		I use XPath only when needed.
+		
+Q6. What are the TestNG annotations you use?
+Ans. I use @Test, @BeforeMethod, @AfterMethod, @BeforeClass, 
+    @AfterClass, @DataProvider, and @Parameters.
+    These annotations help in managing test execution.”		
+		
+Q7. How do you run tests in parallel?
+Ans. 
+     In test script use @Parameters("browser") anotations.
+      In testng xml use parameter tag.
+ 	  <parameter name="browser" value="firefox"/> 
+	 
+Q.8 How do you handle dropdowns in Selenium?
+Ans. 
+    I use Select class for dropdown with selectByVisibleText(), 
+	selectByValue(), or selectByIndex().
+
+    WebElement drpDown = driver.FindElements(By.xpath("dropdownlocator"));
+	 Select select = new Select(drpDown);
+     select.SelectByVisibleText("India");
+	 select.SelectByValue("india");
+	 select.SelectByIndex(0);	
+	
+Q.9 How do you handle alerts/popups?
+Ans. 
+    I use Alert interface:
+		driver.switchTo().alert().accept()
+		driver.switchTo().alert().dismiss()	
+
+Q.10 How do you handle windows and iframes?
+Ans. 	
+     For windows: I use window handles and switchTo().window().
+     For iframes: I use switchTo().frame(index or id or element).
+
+Q.11 How do you perform actions like mouse hover? 
+Ans. 
+     Actions action = new Actions(driver);
+  	  WebElement element = driver.FindElement(By.xpath("elementId");	  
+	  action.moveToElement(element).build().perfom();
+
+Q.12 Explain your CI/CD setup with Jenkins.
+Ans. 
+     I created a Jenkins job, added my GitHub repo link, added Maven 
+	 commands like ‘mvn test’, and scheduled it to run daily or after 
+	 every commit.
+     Jenkins pulls code from GitHub and runs automation automatically.	
+
+Q.13 How do you use Git in your project?
+Ans. 
+     I use Git to push, pull, commit, and manage code.
+     I create branches, raise pull requests, and merge after review.
+
+Q.14 How do you debug an automation script?
+Ans. 
+     * I go to the console if check exception.
+     * I check locators and waits. 
+
+Q.15. What is the advantage of using Maven?
+Ans. 
+     Maven downloads all required libraries automatically and helps in 
+	 easy project setup
+
+Q.16. What is the difference between findElement and findElements?
+Ans. 
+   findElement returns one element.
+   findElements returns a list of elements.
+   If element is not found → findElement throws error, findElements gives 
+   empty list.	 
+   
+Q.17. How do you manage test data in automation?
+Ans. 
+      I keep test data in properties file, Excel file, or JSON file.
+      I read it in test scripts using utility methods.
+
+Q.18. When do you decide what to automate?
+Ans. 
+      I automate stable, repeatable, high-value, and regression test cases.
+      I don’t automate unstable or one-time test cases. 	
+
+
+Q.19. How do you decide pass/fail in automation?
+Ans.
+    I use Assertions in TestNG to compare actual vs expected results.
+      If assertion fails → test fails.
+	  
+Q.20. What reports do you generate?
+Ans. 
+      I use Extent Report and TestNG default reports to check passed, 
+	  failed, skipped tests.
+	  
+		SECTION 4 — API TESTING (Postman + REST Assured)
+		------------------------------------------------
+		
+Q.1  How do you test an API in Postman?
+Ans.   
+	 In Postman, I hit the API URL, select the method like 
+	 GET/POST/PUT/DELETE, add headers, add body if required, and click 
+	 send.
+	 Then I check status code, response time, headers, and JSON body.	
+	 
+Q.2 What do you check in API response?
+Ans.  
+             I check:
+			 Status code
+			 Response time
+			 Headers
+			 JSON response data
+			 Error messages
+
+Q.3 What are common status codes you use?
+ Ans. 
+			 200 – OK
+			 201 – Created
+			 400 – Bad Request
+			 401 – Unauthorized
+			 403 – Forbidden
+			 404 – Not Found
+			 500 – Server Error
+
+Q.4 How do you validate JSON response in Postman?
+Ans.  
+         I use Postman tests with JavaScript.
+		 Example:
+		 pm.expect(jsonData.name).to.eql('Abhijeet')
+
+Q.5. How do you pass authentication token in Postman?
+Ans.
+  I copy the token, paste it in Authorization tab as Bearer Token.
+ Or I store it in environment variable and use it automatically. 	
+
+
+Q.6. How do you use environment variables?
+Ans. 
+      I store base URL, token, and ID values as variables.
+     This helps me reuse values in multiple requests.
+
+Q.7. How do you chain API requests?
+Ans. I save the response from one API (like userId or token) in a variable
+     and use that variable in the next request.
+	 
+Q.8. What is the difference between POST and PUT?
+ Ans. 
+		  POST is used to create new data.
+		 PUT is used to update existing data.
+		 
+Q.9 What happens if the API returns 500?
+Ans 
+     It means server error.
+     Something is wrong in backend, not in request.
+
+Q.10 What is payload?
+Ans 
+		  Payload is the body part of the request.
+		 Like JSON data sent to API.	
+
+Q.11. What is REST Assured?
+Ans.  REST Assured is a Java library used to automate API testing.
+      It makes API testing faster and easier.	
+
+Q.12. What is given(), when(), then()?
+Ans.  given() → Set base URL, headers, body
+	  when() → Hit the API request
+	  then() → Validate response	
+
+Q.13 How do you validate status code in REST Assured?
+Ans. 
+     then().statusCode(200);
+
+Q.14. How do you send headers in REST Assured?
+Ans.  
+      given().header("Content-Type", "application/json")
+
+Q.15 How do you validate JSON fields?
+Ans.
+      then().body("name", equalTo("Abhijeet"));
+
+Q.16 How do you send query parameters?
+Ans. 
+      given().queryParam("id", 10) 	
+
+Q.17 How do you send request body in REST Assured?
+ Ans 
+     given().body("{\"name\": \"Abhijeet\"}") 
+
+Q.18 How do you run REST Assured tests in TestNG?
+Ans. 
+   I write API test methods inside TestNG @Test and run them like normal 
+   automation tests.
+   
+Q.19. Why do we automate APIs?
+Ans. API automation is fast, reduces manual work, and quickly 
+     checks backend functionality.   
+	 
+Q.20. What is the advantage of API testing over UI testing?
+Ans.  API testing is faster, more stable, and finds issues earlier.
+      UI testing is slow and can break easily. 
+
+				SECTION 5 — MOBILE TESTING + APPIUM	  
+				------------------------------------
+				
+Q.1 What is mobile testing?
+ Ans. Mobile testing means testing an app on a mobile device or emulator.
+ I check UI, functionality, usability, performance, and compatibility on different devices.”
+
+Q.2. What is Appium?
+ Ans. Appium is an automation tool used to test mobile apps.
+ It supports Android and iOS and works similar to Selenium.
+
+Q.3. Explain Appium architecture.
+Ans. Appium works like a server.
+ My script sends commands → Appium server receives → Appium sends commands
+ to mobile device → Device performs action → Sends result back.”
+
+Q.4. What are Desired Capabilities?
+Ans. 
+    Desired capabilities are key–value settings that tell Appium which 
+	device and which app to test.
+ Example:
+ deviceName, platformVersion, appPackage, appActivity.”
+ 
+Q.5. How do you find elements in Appium?
+Ans.
+   I use Appium Inspector or UI Automator Viewer to inspect elements.
+   I use locators like ID, XPath, Class Name, Accessibility ID.”
+
+Q.6. How do you perform scroll in Appium?
+Ans. I use TouchAction or mobile scroll commands to scroll up/down until 
+     element is visible.
+ 
+   I apply press → move → release action.
+Q.7 How do you perform swipe in Appium?
+Ans. I use TouchAction to swipe from one point to another.
+ Press → move → release.
+
+Q.8. Difference between mobile app testing and web testing?
+Ans. Mobile testing checks app on phones with gestures like swipe, scroll,
+     tap.Web testing checks websites in browser.
+     Locators, environments, and device behaviour are different.”
+
+Q.9. What types of mobile apps have you tested?
+ Ans.
+ I tested Android mobile apps for login, registration, cart, payment flow,
+  and notifications.
+ 
+Q.10. How do you run Appium tests on emulator?
+Ans.
+   I create an Android emulator using Android Studio, start it, and then 
+   connect Appium script with correct
+   desired capabilities.”
+ Checks → emulator setup experience.
+ 
+Q.11. What challenges you faced in mobile automation?
+ Ans. Sometimes elements take time to load, dynamic locators change, 
+ device speed is slow, or Appium
+ server disconnects.
+ I use proper waits and stable locators to solve these issues.
+
+Q.12. How do you handle different screen sizes?
+Ans. 
+	  I design XPaths carefully and use scroll/swipe based on percentage 
+	  values so that it works on any
+	 mobile size.
+
+Q.13 What is appPackage and appActivity?
+ ✅
+ Very Easy Answer:
+ “appPackage is the name of the app.
+ appActivity is the screen/activity that Appium should open.”
+
+Q.14. How do you install an app using Appium?
+Ans.
+  I give the .apk file in desired capabilities using app = ‘path/to/apk’.
+ Appium installs it automatically.”
+
+Q.15. How do you test push notifications?
+Ans. I trigger a notification, pull down notification bar, and verify the 
+     message and action.”
+ 
+Q.16. What logs do you check in mobile testing?
+Ans.I check Appium logs, device logs, and console logs to see failures.”
+
+Q.17. How do you take screenshots in Appium?
+Ans.I use getScreenshotAs() method to capture screenshots for failures.”
+
+Q.18. How do you debug issues in mobile automation?
+Ans. I check Appium Inspector, device logs, waits, and locator 
+     correctness.
+     Most issues come from wrong locator or timing.
+	 
+				  SECTION 6 — AZURE DEVOPS + JIRA
+				  -------------------------------	  
+
+ 1. Have you used Azure DevOps?
+ ✅
+ Very Easy Answer:
+ “I mainly used JIRA in my projects.
+ But I know how Azure DevOps works — creating test cases, linking to user stories, executing tests, and
+ tracking bugs.
+ The process is same, only the tool is different, so I can learn Azure DevOps very fast.”
+ ✅
+ Interview Perspective:
+ They check → Are you adaptable? Can you learn Azure fast?
+ ✅
+ 2. How do you create test cases in a test management tool?
+ ✅
+ Very Easy Answer:
+ “I open the story, click add test case, write steps, test data, expected result, and save it.
+ Then I link the test case to the story.”
+ ✅
+ Interview Perspective:
+ Printed using 
+ChatGPT to PDF, powered by PDFCrowd 
+HTML to PDF API.
+ 58/101
+They check → your process clarity.
+ ✅
+ 3. How do you link test cases to user stories?
+ ✅
+ Very Easy Answer:
+ “In JIRA or Azure DevOps, I open the user story and attach my test case under ‘Test Cases’ or ‘Linked
+ Items’.
+ This helps track coverage.”
+ ✅
+ Interview Perspective:
+ They check → requirement coverage understanding.
+ ✅
+ 4. How do you update test results?
+ ✅
+ Very Easy Answer:
+ “After running test cases, I mark them as Passed, Failed, Blocked, or Not Executed.
+ If failed, I add comments and screenshots.”
+ ✅
+ Interview Perspective:
+ They check → your documentation discipline.
+ ✅
+ 5. How do you track defects?
+ ✅
+ Very Easy Answer:
+ “I create a bug, write the title, explain steps, add screenshot, expected result, actual result, severity, and
+ priority.
+ Then I assign it to the developer.”
+ ✅
+ Interview Perspective:
+ They check → bug reporting accuracy.
+ ✅
+ 6. Explain defect workflow in JIRA.
+ ✅
+ Very Easy Answer:
+ “Defect flow is:
+ New → Assigned → In Progress → Fixed → Retest → Reopen / Closed.”
+ ✅
+ Interview Perspective:
+ Printed using 
+ChatGPT to PDF, powered by PDFCrowd 
+HTML to PDF API.
+ 59/101
+They check → your real bug-handling experience.
+ ✅
+ 7. How do you prepare daily status reports?
+ Ans. I write:
+ What I tested today
+ Bugs found
+ Bugs fixed
+ Pending items
+ Any blockers
+ I share this in JIRA comments or Teams/Email.”
+
+8. What is the difference between a Story, Bug, Task, and Epic?
+Ans.
+ Story: A feature to develop
+ Bug: A defect to fix
+ Task: Small work item like setup or testing
+ Epic: Big requirement with multiple stories inside
+ 
+9. How do you communicate when a bug blocks your testing?
+ Ans
+    I immediately report it in JIRA with clear details and also inform my 
+	lead/developer in call or chat.
+    I change bug status to Blocker.
+
+10. How do you track test coverage?
+Ans. I use requirement traceability matrix or linked test case feature.
+     It shows if every requirement has test cases.”
+
+11. Do you participate in Scrum ceremonies? Which ones?
+Ans. 
+		 Yes, I participate in:
+		 Daily stand-up
+		 Sprint planning
+		 Sprint review
+		 Sprint retrospective
+		 In these meetings, I give updates and discuss testing activities.
+ 
+12. How do you add attachments in a defect?
+Ans.
+  I attach screenshots, logs, or videos to help developers understand the 
+  issue clearly.
+
+13. How do you reopen a bug?
+Ans. 
+ If the bug is still happening after fix, I change status to ‘Reopen’, add comments, and assign it back to
+ developer.”
+
+14. How do you confirm that a bug is fixed?
+Ans.
+    I retest the exact steps with same test data.
+    If it works fine, I close the bug.
+    If not, I reopen it.
+ 
+ 
+15. What types of reports do you generate in JIRA or Azure
+ DevOps?
+Ans.    “I generate:
+		 Bug summary
+		 Sprint progress
+		 Test execution report
+		 Burndown chart
+		 These reports help in tracking progress.
+
+			SECTION 8 — CI/CD + GIT + JENKINS
+			---------------------------------		 
+Q1. What is Git?
+Ans. Git is a version control system.
+     It helps us save code, track changes, and work together with team 
+	 members.	 
+	 
+Q2. What is GitHub? 
+Ans. GitHub is a cloud platform where we store Git repositories online.
+     It helps in sharing code with the team.
+	 
+Q3. What commands do you use in Git?
+Ans. I mostly use:
+	 git clone
+	 git add
+	 git commit
+	 git push
+	 git pull
+	 git checkout
+	 git merge	
+
+Q.4. What is a branch in Git?
+Ans. A branch is a separate copy of code where we work safely without 
+     affecting the main code. 	
+
+Q.5 What is a pull request (PR)?
+Ans. A pull request means asking the team to review your code and merge 
+     it into main branch.
+	 
+Q.6 How do you resolve merge conflicts?
+Ans. “I open the file, check both versions, keep the correct lines, remove duplicate markers, and commit
+ again.
+ 
+Q.7 How do you use Git in automation?
+Ans. 
+         I push my automation code to GitHub.
+		 Team members can pull and run it.
+		 Jenkins also takes code from GitHub to execute.
+		 
+Q.8 What is Jenkins?
+Ans. Jenkins is a tool used to run jobs automatically.
+     It helps in CI/CD, so our tests run automatically after every code 
+	  change.		
+
+Q.9  How do you setup Jenkins job for automation?
+Ans. 
+    I create a new job → add GitHub repo link → choose Maven build → 
+	write ‘mvn test’ → save → run job.
+    Jenkins will download code and run tests automatically.
+	
+Q.10 How does Jenkins connect with GitHub?
+Ans. 
+     I give my GitHub repository URL in Jenkins job.
+     Whenever code is pushed, Jenkins pulls the latest code and runs the 
+	 tests.
+
+Q11. What is CI/CD?	
+Ans. 
+     CI means Continuous Integration → code is merged and built 
+	 continuously.
+     CD means Continuous Delivery → code is deployed automatically.
+     CI/CD helps in fast and automatic software delivery. 
+	 
+Q12. Why do we use Jenkins in QA?
+Ans. 
+ To run automation tests automatically, save time, and get quick reports.
+ No need to run tests manually every time.	
+
+
+Q13. What is a pipeline in Jenkins?
+Ans. 
+     A pipeline is a script that defines all the steps: build, test, 
+	 deploy.
+     Jenkins runs the pipeline from start to end. 
+	 
+Q14. What reporting tools do you use with Jenkins?
+Ans. 
+     I use Extent Report and TestNG default reports.
+     Jenkins shows them after job execution.	
+
+Q15. How do you schedule a Jenkins job?
+Ans. 
+     “I use ‘Build periodically’ option and give a time pattern.
+     For example: run every night or morning automatically.”
+	 
+Q16. How do you handle failures in Jenkins?
+Ans. 
+     “I check Jenkins console logs, find the error, fix the script or 
+	 locator, and run the job again.”
+
+           SECTION 10 — PROJECT-BASED ANSWERS
+		   -----------------------------------
+Q.1 Explain your Web School ERP project.
+Ans. My first project was a Web School ERP application.
+     This project is used by schools to manage students, teachers,
+	 attendance, fees, timetable, and admin settings.
+     I tested different modules like login, dashboard, attendance, fees 
+	 collection, and reports.
+
+Q.2 What were your roles and responsibilities?
+Ans. 
+		 My responsibilities were:
+		 Understanding requirements
+		 Writing test cases and scenarios
+		 Executing test cases
+		 Doing functional, regression, UI testing
+		 Reporting defects in JIRA
+		 Database testing using SQL
+		 API validation using Postman
+		 Preparing daily and weekly status reports
+		 Attending meetings with dev and BA teams.
+
+Q3. Which modules did you test?
+Ans.
+			 I tested modules like:
+			 Login
+			 Attendance
+			 Fees
+			 Timetable
+			 Student management
+			 Reports
+			 Admin settings
+
+Q4. What challenges did you face in this project? 
+Ans. 
+      Sometimes data was not loading properly, reports took time, and API 
+	  responses were slow.
+      I handled these by checking logs, validating database, and giving 
+	  detailed defect reports.	
+
+Q5. How did you do database testing in this project?
+Ans.  
+    I used SQL queries to check if data was saved correctly in tables.
+    For example: after marking attendance, I verified entries in 
+	attendance table.
+	
+Q6. What was the most critical bug you found?
+ Ans. 
+ In the fees module, payment updates were not showing correctly in 
+ student reports.
+ It could create big issues, so I reported it immediately with 
+ screenshots and steps.
+ 
+Q7.  How did you handle regression testing?
+Ans.  
+     Whenever a new feature was added, I retested the main flows like 
+	 attendance, login, and fees to ensure
+     nothing was broken. 
+	 
+Q8. How do you communicate with developers in this project?
+Ans. 
+      I log bugs in JIRA with details and also talk to developers in 
+	  stand-up or chat if the issue is blocking.	
+
+      PROJECT 2 — E-Commerce Application
+
+Q1. Explain your E-Commerce project.
+Ans. My second project was an E-Commerce mobile and web application.
+     Users can search products, add to cart, buy items, make payments, and 
+      track orders.
+     I tested all important flows like login, product search, cart, checkout, 
+     payment, and order history.
+
+Q2. What were your roles and responsibilities?
+Ans. 
+		 My responsibilities were:
+		 Understanding business flows
+		 Writing test cases
+		 Testing product listing, cart, and payment modules
+		 Regression testing for every release
+		 Tracking bugs in JIRA
+		 Testing mobile app using Appium
+		 Automating flows in Selenium and Appium
+		 Reporting daily updates to team
+
+Q3. What scenarios did you automate?
+Ans. 
+     I automated scenarios like: 
+     Login
+	 Product search
+	 Add to cart
+	 Remove from cart
+	 Place order
+	 Payment flow
+	 These tests run automatically in regression.
+
+Q4. What challenges you faced in the E-Commerce project?
+Ans. 
+     There were dynamic elements, price updates, and slow API responses.
+      On mobile, scroll and element loading issues also happened.
+     I solved these using proper waits and stable XPath.
+
+Q5.  What was the most critical bug in this project?
+Ans. 
+      A major issue happened where payment was deducted but order was not 
+	  created.
+      I reported it immediately with logs and screenshots.
+      This was a high severity bug and fixed quickly.
+
+Q6.  How did you test the checkout flow?
+Ans. 
+     I tested checkout end-to-end:
+	 Add product
+	 Apply coupon
+     Select address
+	 Select payment mode
+	 Confirm order
+	 Then I verified order history and database entries.
+
+Q7. How did you test mobile version of E-Commerce app?
+Ans. 
+     I installed APK in emulator, tested product flow, cart, and payment, 
+	 and checked UI alignment.
+     I also automated login and cart flows using Appium.	
+
+
+Q8. How do you ensure quality in E-Commerce domain?
+Ans. 
+     I always test critical flows like login, search, cart, checkout, and 
+	 payment first.
+    I also run regression before every release.
+	
+Q9. Explain end-to-end testing you did.
+Ans. 
+    For end-to-end testing, I logged in, searched product, added to cart, 
+	placed order, made payment, and verified order status and emails.	
+	
+Q10. How do you coordinate with business team?
+Ans. 
+     I attend UAT meetings, clarify doubts, help them with test scenarios,
+	 and fix defects they find.	
+	
+    	 
+	  
+	  
+	 
+ 
+ 
+		   
+
+	 
+	 
+	 
+
+	 
+	
+    	  
+		 
+ 
+
+	 
+	   
+					
+
+
+
+
+
+
+					
+	   
+	   
+  	   

@@ -1,0 +1,214 @@
+Q.1. What is Rest Assured?
+Ans. 
+     * Rest Assured is java library that help api easily.
+     * It allows send request (Get, Post, Patch, Delete) and check
+       response.
+
+Q.2. Why we use it?
+Ans. 
+     * Writing too much code.
+     * Make api testing simple because it has in built methods.
+     * Work well testing framework like testng.
+
+Q.3. How to implement ?
+Ans.
+     * Add restassured in dependancy.
+     * Write a test method.
+     * Use restassured methode given(), when(), then() to send request
+       and get response.
+Example :
+     Think restassured is like food order.
+	 - given() -> Write detail like name, quantity
+         	      and food order etc.(request setup )
+	 - when() -> You place the order. (Send the request)
+	 - then() -> You check food receive correct or not. (Valid response)
+
+Code :
+         import static io.restassured.RestAssured.*;
+         
+          @Test
+          public void testGetUsers() {
+          given()
+               .when().get("https://reqres.in/api/users?page=2")
+               .then().statusCode(200);
+          }
+
+Memory Trick:
+Remember 3 word - "Given-when-then"
+If you give order, when delivery happens, then you check food.
+
+Request Specification
+=====================
+
+Q.1. What is Request Specification?
+Ans. 
+* It is resuable setup for sending API requests in restassured.
+* You can define things like.
+  Base URL, Headers, Query parameters, Authentication, Content Type(JSON).
+
+Q.2. Why do we use Request Specification?
+Ans. 
+* Do not write code again and again.
+* Help keep the code clean and simple.
+* It easy to update common setting in one place.
+
+Q.3. Example Without Request Specification
+Ans. 
+      given()
+         .baseUri("http://localhost:3000")	
+         .header("Content-Type", "application/json")
+         .body("{ \"name\": \"John\" }")
+     .when()
+	     .post("/people")
+	  .then()
+        .statusCode(201);
+
+Q.4. Example With Request Specification:
+Ans. 
+     RequestSpecification reqSpec = new RequestSpecBuilder();
+	 .setBaseUri("http://localhost:3000")
+	 .setContentType(ContentType.JSON)
+	 .build();
+	 
+	 given()
+	      .spec(reqSpec)
+		  .body("{ \"name\": \"John\" }")
+	 .when()
+          .post("/people")	 
+	 .then()
+          .statusCode(201);
+		  
+Q.5. How to send a GET request in REST Assured?
+Ans. 
+      given()
+	     .when()
+             .get("https://api.example.com/users")
+         .then()
+             .statusCode(200);
+
+Q.6. How to send a POST request with body in REST Assured?		
+Ans. 
+      given()
+	     .header("Content-Type", "application/json")
+		 .body("{\"name\":\"John\"}")
+	   .when()
+          .post("https://api.example.com/users")
+      .then()
+           .statusCode(201);	  
+
+Q.7. How to check status code in REST Assured?
+Ans.  
+       .then()
+         .statusCode(200);
+
+Q.8. How to check response body in REST Assured?
+Ans.
+       .then()
+	       .body("name", equalTo("John"));
+		   
+Q.9. What is Path Parameter in REST Assured?
+Ans.  
+      Path Parameter means value inside the url.
+       given()
+           .pathParam("id", 2)
+         .when()
+		    .get("/users/{id}");
+			
+Q.10. What is Query Parameter in REST Assured?
+Ans. 
+       given()
+           .queryParam("page", 2)
+        .when()
+            .get("/users");
+
+Q.11. How to send headers in REST Assured?
+Ans.  
+         given()
+              .header("Authorization", "Bearer token123")
+
+Q.12. How to send multiple headers in REST Assured?
+Ans. 
+        given()
+		        .header("Content-Type", "application/json",
+             "Authorization", "Bearer token123")
+
+Q.13. How to send data in JSON format in REST Assured?
+Ans. 
+        
+		.body("{\"name\":\"John\",\"age\":30}")
+
+
+Q.14. How to send data in XML format in REST Assured?
+Ans. 
+       .body("<user><name>John</name></user>")		
+	   
+Q.15. How to log request and response in REST Assured?
+Ans.
+      given()
+          .log().all()
+         when()	
+           .get("https://api.example.com")
+          .log().all();	
+
+Q.16. How to validate JSON response value?
+Ans.  
+      .then()
+          .body("data[0].email", equalTo("abc@test.com"));
+
+Q.17. How to extract values from JSON response?
+Ans.   
+        String name = given()
+                       .when()
+                         .get("/users/1")	
+                      .then()
+                         .extract().path("name");
+
+Q.18. How to send authentication in REST Assured?
+Ans.   
+        given()
+		       auth().basic("username", "password")
+
+Q.19. How to handle OAuth 2.0 token in REST Assured?
+Ans.   
+       1. First, get token from api.
+	   2. use token in header.
+	       .header("Authorization", "Bearer "+token)
+		   
+Q.20. Can we use REST Assured for both manual and automation API testing?
+Ans.   
+      Yes. Mostly used for automation, but it can help in quick checks too.		   
+		   
+
+						 
+
+
+
+	  
+
+		  
+        
+			 
+			 
+
+
+			  
+		   
+
+
+
+
+
+		 
+			 
+		
+
+
+
+		 
+       
+          
+
+		  
+	 
+	 
+	   

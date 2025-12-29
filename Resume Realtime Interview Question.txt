@@ -1,0 +1,402 @@
+Q1. You improved regression efficiency by 35%. How?
+Ans. 
+     1] In My project regression execution take too much time.
+	 2] I clean regression suite. I remove duplicate and low value test 
+	    cases.
+	 3] Then I automate stable and repeated test cases.
+     4] Next I use testng parallel execution run tests together not
+        one by one.
+     5] I also create smoke suite quick check build quility. 
+	    So we do not run full regression.
+		
+		So I apply all these step and result is my regression testing
+		speed increase 35%.
+		
+
+Q2. How did you reduce defect leakage by 20%?
+Ans. 
+     1] I focus on improve requirement understanding and test coverage.
+	 2] Then I add negative and boundry test cases, review requirement 
+	    carefully. Before I start execution my collegue perfome peer to 
+		peer review.
+	 3] I also perfome regression testing on high risk area and 
+	    perfome Api + ui validation.
+	 4] I apply all these step reduce defect leakage 20%.
+
+Q3. Explain the automation framework you built.	
+Ans. 
+      I have work on hybrid framework using Selenium, Java, TestNG and 
+        Maven.
+	 
+	 In src/test/java
+1. Page Object Model [POM]
+-> * We create classes for each web pages. 
+   * In this classes locators and methods. 
+   * That methods perfome action on locators like click, sendkeys, etc.
+
+2. test_base
+-> In BaseClass Launch browser, Close Browser and some common setup. 
+
+3. test_cases
+-> In this package their are test scripts. Each script likes loginTest,
+   searchTest, etc.
+
+4. Utilities
+-> Utiliti package classes is helping nature. Like ExcelUtility, 
+    ExtentReportManager, DataProvider.
+
+In src/test/resources
+-> log4j2.xml file logs the message during execution time.
+ 
+Config.properties
+-> Inside the file browser name, url, username, password and other 
+   setting.
+
+We follow data driven testing using excel 
+We read test data like username, password from excel using apche poi.
+
+We use testNg xml file using parallel test.
+
+
+Q4. How do you handle dynamic XPath?
+Ans. 
+     If any element id changing dynamically. 
+	 Then I use  contains(), starts-with(), text(), 
+	 combine 2–3 attributes.
+	 
+Q5. What is your approach for API testing in REST Assured?
+Ans. 
+     1] In restassured I send the request and check response code first.
+     2] Then I verify response body values.
+     3] Sometime I validate schema and values.
+     5] For important APIs, I also check data in the database.
+     6] These ensure apis work correctly.
+
+Q6. What is JSON Schema Validation?
+Ans.  
+     1] JSON Schema Validation means check Api response formate is
+	    correct.
+	 2] It check field name, data types and require keys.
+     3] I use Rest assured JSON Schema Validator this way.
+        Helps Api response is always correct.
+
+Q7. Describe Appium scroll/swipe gesture.
+Ans.
+      driver.findElement(AppiumBy.androidUIAutomator(
+   "new UiScrollable(new UiSelector()).scrollIntoView(text(\"Views\"))"))
+   .click();	
+   
+Q8.  How did you integrate automation with Jenkins?
+Ans. 
+      Yes I integrated automation framework with jenkins.
+     I create freestyle job connect github.
+     Jenkins pull the latest code from github.
+     Then I added build step using maven with 'clean test' which run
+      my testng.xml. 
+     After execution jenkins generate report and show the result.
+     This help run automatically.
+	 
+Q9. What SQL queries do you use for backend validation?
+Ans. 
+      SELECT * FROM users WHERE email='test@gmail.com';
+
+Q10. How did you validate MySQL data in your e-commerce
+     project?	 
+Ans. 
+      In the e-commerce project, after placing an order, I checked the 
+	  database using SQL.
+ Example:
+ SELECT order_id, amount FROM orders WHERE user_id = 101;
+ 
+Q11. What is the difference between Postman and REST Assured? 
+Ans. 
+      1] Postman - 
+               Postman is used for manual API testing.
+			   We send the request and check response manually.
+			   
+	  2] Rest assured - 
+               We write java code test API automatically.
+               REST Assured is for fully automation.
+
+Q12. How do you handle negative API test cases?
+Ans. 
+      1] I send wrong data.
+      2] I check how the API respond when something is missing.
+      3] I verify correct status code like 400, 401, 500.
+      4] This steps helps API stability.
+
+Q13. Explain Page Object Model (POM).
+Ans. 
+     1] Page object model is design pattern in selenium.       
+     2] Each web page of the application is represent separate Java class.
+     3] All the elements [locators] and actions [methods] stored inside
+        the class for that web pages.
+     4] It helps maintaining and reuse the code.
+	 
+Q14. Explain your experience with TestNG.
+Ans. 
+    1] I use TestNG daily.
+	2] I use annotations like @Test, @BeforeMethod, @AfterMethod.
+	3] I use groups like smoke, sanity, regression.
+	4] I also run tests in parallel and generate HTML reports.
+	5] These features make test execution faster.	
+
+Q15. How do you manage waits in Selenium?
+Ans. 
+      1] implicit wait means it waits some time before show the 
+        nosuch element exception.
+      driver.manage().timeOuts().implicitWait(Duration.ofSeconds(10));
+	  
+	  2] It apply perticular WebElement until conditions match.
+      WebDriverWait wait = new WebDriverWait(driver,10);
+   	  wait.until(ExpectedConditions.elementToBeClickable(By.id("")));
+	  
+Q16. How do you handle dropdowns in Selenium?
+Ans. 
+     WebElement drpDown = driver.FindElements(By.xpath("dropdownlocator"));
+	 Select select = new Select(drpDown);
+     select.SelectByVisibleText("India");
+	 select.SelectByValue("india");
+	 select.SelectByIndex(0);
+	 
+Q17. Explain your role in manual testing for School ERP. 
+Ans. 
+     In the School ERP project, I wrote 100+ test cases.
+	 I tested student, teacher, and admin modules.
+	 I performed UI, functional, regression, and cross-browser testing.
+	 I also logged defects in JIRA and attended daily standups.
+	 This improved our quality and coverage.
+	 
+
+Q18. What is RTM and why is it important?
+Ans.
+     1] RTM ensure all requirements cover by test cases.
+     2] It tell which test cases belongs to which requirement.
+     3] RTM avoids missing any functionality during testing.
+     4] I maintain RTM in my project.
+
+Q19. How did you automate smoke and regression suite?
+Ans. 
+     1] I selected test cases which is repeat in every release.
+	 2] Smoke flow is basic login and navigation.
+	 3] In regression follw only critical feature.
+	 4] I automate POM + TestNG, and schedule them in jenkins.
+
+Q20. How do you perform root cause analysis for failed scripts?	 
+Ans. 
+     1] I check screenshot and log. I verify locator change or page load
+	    slow.
+	 2] Sometime environment down or test data wrong.
+     3] I follow all this steps. Find root cause and fix it.
+
+Q21. How do you validate data using SQL during testing?
+Ans. 
+     When I test any functionality, I run SQL queries to verify if the 
+	 data is correctly stored in the database.
+	 For example, after creating a user, I check the user table using:
+	 SELECT * FROM users WHERE email='abc@gmail.com';
+	 This helps me confirm UI and database data match.	 
+		 
+Q22. How did you design 100+ test cases in the School ERP project?	
+Ans. 
+     I understood the requirements carefully and noted all modules.
+	 Then I wrote test cases for login, role permissions, student 
+	 admission, teacher activities, and admin settings.
+	 I added both valid and invalid scenarios.
+	 That’s how I covered 100+ test cases. 
+	 
+Q23. What types of UI issues did you find?	 
+Ans. 
+     I found issues like misaligned buttons, overlapping text, broken links, 
+	 slow dropdowns, and inconsistent fonts.
+	 These issues affect user experience, so I logged them for the 
+	 developer to fix.
+
+Q24. How do you log and track defects in JIRA?
+Ans. 
+     I log defects in JIRA with clear steps, expected result, 
+	 actual result, and screenshots.
+	 I select proper severity and assign it to the respective developer.
+	 Then I follow the defect life cycle like Open → In Progress → 
+	 Resolved → Closed.
+
+Q25. How do you handle cross-browser testing?
+Ans. 
+	  1] In test script use @Parameters("browser") anotations.
+      2] In testng xml use parameter tag.
+ 	     <parameter name="browser" value="firefox"/> 
+	  3] This I follow cross-browser testing.
+	  
+Q26. How do you perform smoke testing?
+Ans. 
+      1] After deployment, I check the basic areas like login, main pages, 
+	     and critical features.
+	  2] If smoke passes, then we do detailed testing.
+	  3] If smoke fails, we stop testing and report the issue.
+	  
+Q27. Explain your automation approach in the E-Commerce project.	
+Ans. 
+    1] In the e-commerce project, I automated the full buying flow.
+	2] I used POM to organize pages and TestNG for execution.
+	3] Important flows like login, search, add to cart, and checkout 
+	   were automated.
+	4] The scripts were run regularly in Jenkins. 
+
+Q28. How do you design a Page Object Model (POM) framework?
+Ans. 
+     1] Page object model is design pattern in selenium.       
+     2] Each web page of the application is represent separate Java class.
+     3] All the elements [locators] and actions [methods] stored inside
+        the class for that web pages.
+     4] It helps maintaining and reuse the code.
+	 
+	 Example :  
+      In my project I have login page. Inside the login page       
+      I find out the webelement just like username, password and 
+      click button. 
+      
+      This WebElement I perfome action. So, I created some    
+      Methode enterUserName, enterPassword, clickBtn.
+
+      In testscript writing time. I simply called this methode
+	  
+Q29. How did you achieve 99% script stability?
+Ans. 
+    1] I made test script stable using explicit waits and strong locators.
+	2] I clean test data reular and use retry logic for fleacky tests. 
+	3] This help achieve 99% script stability.
+	
+Q30. How do you analyze failed test cases?
+Ans. 
+     When a test case fails, I check the failure logs and screenshots 
+	 first.
+	 Then I check if the locator changed or if the page loaded slowly.
+	 Sometimes the test data is wrong or API is down.
+	 By checking these things, I find the real cause and fix it.
+
+Q31. How did you integrate Selenium, Appium, and REST Assured in one 
+     framework? 
+Ans. 
+     I created a hybrid framework where Web, Mobile, and API modules were 
+	 separate.
+		 Each module had its own utilities and base classes.
+		 TestNG was used to run all types of tests.
+		 This gave me a single project to test UI, mobile, and API.
+		 
+Q32. What challenges did you face during automation?
+Ans. 
+     The main challenges were dynamic elements and slow page loads.
+	 I fixed dynamic elements using dynamic XPath and used proper waits 
+	 for loading issues.
+	 Sometimes environment was down, so I used retry logic and handled 
+	 exceptions properly.
+
+Q33. What is your strategy for selecting test cases for automation?
+Ans. 
+     I select test cases based on frequency and business importance.
+	 Login, search, checkout — these are repeated in every release, 
+	 so I automated them.
+	 This helped save time and effort.	
+
+Q34. How do you maintain automation scripts?
+Ans. 
+     I regularly check scripts during regressions.
+     If a locator changes, I update it.
+     If a script becomes flaky, I rewrite it.
+     I also improve utilities to make the framework better.	 
+	 
+Q35. How do you manage test data in automation?
+Ans. 
+     “For test data, I mostly use Excel or Config.properties files.
+	 Sometimes I use random data to avoid duplication issues.
+	 This ensures my test cases run smoothly each time.”	
+
+Q36. How do you work in Agile?
+Ans. 
+     “I follow 2-week sprints.
+	  Every day I give my updates in standup.
+	  I test new features as soon as they are developed.
+	  I give fast feedback to developers and help release builds faster.
+
+Q37. How do you plan your testing during sprints?
+Ans. 
+     I first understand user stories and acceptance criteria.
+	 Then I write test cases and discuss with the developer.
+	 After development, I do functional testing and then regression.
+	 I update the team daily about progress.
+
+Q38. Describe a conflict you resolved in your team.
+Ans. 
+     Once a developer said my defect was not valid.
+	 I explained the requirement clearly and showed screenshots.
+	 After discussion with BA, developer agreed and fixed the issue.
+	 I always keep communication clear and respectful.”	 
+	 
+Q39. How do you communicate with developers and BA?
+Ans. 
+     I communicate openly.
+	 I explain issues with steps, logs, and screenshots.
+	 If I don’t understand a requirement, I ask the BA directly.
+	 This avoids confusion and makes teamwork smooth.”	
+
+Q40. Why should we hire you as an Automation + API + Mobile tester?
+Ans. 
+     You should hire me because I have experience in Web automation, 
+	 Mobile automation, and API testing.
+	 I can design frameworks, write automation scripts, and validate 
+	 backend data.
+	 I work independently, handle challenges, and help reduce testing
+	 effort.
+	 I am confident I will add value to your team from day one.
+	 
+Q41. You mentioned that you improved API defect detection by 15% and 
+     reduced defect leakage by 20%. How exactly did you achieve this?	 
+Ans. 	 
+	 Earlier we were doing very basic API testing. I enhanced API coverage
+	 using REST Assured with response validation, schema validation, 
+	 negative testing, and DB checks. Because of this, more API issues 
+	 were caught before release, which improved detection by 15% and 
+	 reduced production leakage by 20%.
+	 
+	 
+	  
+     
+	
+	  
+	 
+	 
+	 
+	 
+	 
+
+
+
+
+	 
+	 
+	 
+	 
+	 
+	 
+	  
+	  
+
+	
+	 
+	  
+	 
+	 
+	 
+	 
+	 
+     
+
+ 
+         	 
+       
+ 		
+		
+	 
+	 
+	 
+	 

@@ -1,0 +1,139 @@
+Q1. What is mobile application testing?
+Ans. 1] Testing the mobile application in different device, 
+        operating system and screen devices.
+	 2] Ensure this application work as expected. 
+	 3] Functional testing -> Check app feature work correctly.
+	 4] UI Testing ->  Check app looks and feel good.
+	 5] Compteble testing -> Run on different devices.
+	 6] Performance Testing –> App speed, battery usage, loading time
+     7] Interrupt Testing –> When I use app call,sms, notification. 
+     8] Installation/Uninstallation Testing –> App install , update and 
+	    uninstall.
+     9] Network Testing -> When network is slow. Check behaviour the app.
+	 
+	 
+Q2.	Types of mobile apps: Native, Hybrid, Web
+Ans.1] Native - This app run only one platform (android or ios). 
+                They install from Play store(android) or App store(IOS). 
+	Example: WhatsApp, Instagram, Uber
+	
+	2] Hybrid App - This app run both platform (android and ios).	
+     Example: Instagram (partially), Gmail app, Twitter    	
+	 
+	3] Web App - This is not app they not need to install. This is open
+               	 in browser. This look like app but open in brwoser.
+	Example: Flipkart Lite (m.flipkart.com), Twitter mobile website			 
+     
+Q3.	 What is an Emulator?
+Ans. Emulator act like real mobile phone.
+     We can run and test mobile app without need real devices.
+     Emulator mostly use for android devices.  
+
+Q4.  What is an Simulator? 
+Ans. Simulator is virtual iphone act like real mobile phone.
+     We can run and test mobile app without need real devices.
+     simultor mostly use for ios devices. 	 
+	 
+Q5.	 What is Appium? 
+Ans. Appium is a tool use for test mobile app automatically. 
+     I write test script appium runs them Emulator or Simulator(android 
+	 and ios)
+	 clicking, swipe, drag and drop,etc. this activity can perfome.
+	 
+Q6.	 What is an APK file?
+Ans. APK stands android package kit.
+     It is file fomate install android devices.
+	 File extension is .exe .
+	 Goople play store gives the apk file and android device install it.
+
+Q7.	 What are desired capabilities?
+Ans. I tell appium I want to test this amazon app,emulator platform and 
+     android os. This desired capabilities set key-value pair
+      
+Code -   DesiredCapabilities cap = new DesiredCapabilities();
+         cap.setCapabilities("platform","Android"); 	  
+         cap.setCapabilities("app","C:\\App\\app.apk");
+		 cap.setCapabilities("device","Pixel");
+		 cap.setCapabilities("automatioName","UiAutomatorName");
+		 
+Q8. Which are the locator Mobile app.
+Ans. id, className, xpath, accessbilityid, androidUiAutomator
+
+Q9. How scroll in appium ?
+Ans. Scroll until the element with text "Views" is visible and click it
+		driver.findElement(AppiumBy.androidUIAutomator(
+"new UiScrollable(new UiSelector()).scrollIntoView(text('Views'))")).click();
+1] driver.findElement(...)
+-> I want to findElement
+2] AppiumBy.androidUIAutomator
+-> This powerful locator gives us android.
+3] new UiScrollable(new UiSelector())
+-> This is create defualt scrollable container.
+   new UiSelector()
+-> scrollable area is default   
+4] .scrollIntoView(text("Views"))
+-> when we find out "views" text scrolling stop.
+5] .click()
+-> When we find out Views text then click it.
+
+Approach 2
+----------
+
+boolean canScrollMore; // scrolling possible or not
+
+do {   // start scrolling at least once
+    canScrollMore = (Boolean) ((JavascriptExecutor) driver).executeScript(
+        "mobile: scrollGesture",  // use Appium scroll gesture
+        ImmutableMap.of(
+            "left", 100,        // start x position is 100
+            "top", 100,         // start y position is 100
+            "width", 200,       // scroll area width is 200
+            "height", 200,      // scroll area height is 200
+            "direction", "down", // scrolling direction is down
+            "percent", 3.0      // scroll little (3%)
+        )
+    );
+
+} while (canScrollMore); // loop until Appium returns false
+
+    
+ 
+Q10. How to drag and drop in appium ?
+Ans. In Appium, I use the mobile: dragGesture command to perform drag and 
+     drop.First, I locate the element to drag using findElement. Then I 
+	 use JavascriptExecutor to execute the gesture.I pass the element ID 
+	 and the end coordinates where I want to drop the element.
+
+Here's the sample code  
+
+WebElement source = driver.findElement(By.id("io.appium.android.apis:id/
+                    drag_dot_1"));
+		
+((JavascriptExecutor) driver).executeScript(
+  "mobile: dragGesture",  // Appium command for dragging
+	ImmutableMap.of(
+	"elementId", ((RemoteWebElement) source).getId(), // Source element ID
+	"endX", 712,  // Drop X coordinate
+	"endY", 639   // Drop Y coordinate
+	));	
+
+Q11. How to perfome drag and drop in appium?
+Ans. 					
+				
+Q12. How rotate mobile using appium?
+Ans. 	DeviceRotation landscape = new DeviceRotation(0,0,90);
+	    driver.rotate(landscape);	
+Q13. How to set and get clipcoardText?
+Ans. driver.setClipbordText("Abhijeet");
+     
+	 driver.findElement(By.id("android:id/edit"))
+	 .sendKeys(driver.getClipboardText());
+
+Q14. How swipe image in appium?
+Ans. ((JavascriptExecutor) driver).executeScript(
+				 "mobile: swipeGesture",
+				 ImmutableMap.of(
+				 "elementId", ((RemoteWebElement) ele).getId(),
+				 "direction", direction,
+				 "percent", 0.75 
+						 ));	 

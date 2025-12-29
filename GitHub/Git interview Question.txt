@@ -1,0 +1,331 @@
+imp.Q.1. What is git?
+Ans 1] Git save and manage all test script.
+    2] It track every changes. If something goes wrong he metioned
+	   error message.	
+	3] When I work with my team git helps us combine our work without 
+	   loosing anything.   
+	   
+	   I write automation test script in selenium. I push my code to 
+	   github. If new test cases add or update, git keeps the history.	
+	   I create new branches to test new features and merge it later.
+	   
+imp.Q.2. What is GIT version control? 
+Ans. Git save every changes in your file you can easily go back to 
+     previous version. Its like having backup and history book in our 
+	 project. 
+	 
+	 Imagine I write automation test cases in a file.
+     Day 1 - I write 3 test cases.
+     Day 2 - I write 2 test cases.
+     Day 3 - I change 1 test cases.
+  	 
+	 git remember each version.
+	 In day 3 something break so I am go back to day 2 version.
+	 
+imp.Q.3. What is a repository in GIT? 
+Ans. 1] In git repository we can can store files.
+     2] It track all changes.
+     3] So I create git repository manage my automation test script.
+     4] I push this code in github that available for me and team anytime.
+
+imp.Q.4. How can you create a local repository in Git?
+Ans. I go to my test project folder and run the command git init.
+     This commands tells git start tracking changes in this folder.
+     I use this manage and version control my selenium test script.
+
+imp.Q.5. How to configure GitHub repository locally?
+Ans. 1] I go to my local foler run -> git init.
+     2] local foler connect remote github repository using -> 
+	     git remote add origin <url> 
+     3] After commit git commit -m "Your commit message here"
+     4] my test script and push them using ->  git push
+     5] That help me backup the code and collabrate team.
+
+Q.6. How to Create Alias to git commands?
+Ans. Alias means shortcut name for long git command. Don't type full 
+     commands every time.
+	 Use this format:
+	 git config --global alias.<shortcut> "<actual command>"
+
+      
+	 I set using -> git config-global alias.st "status"   
+      git status -> git st	 
+	  alias.ci=commit
+      alias.co=checkout
+
+imp.Q7. What is the git clone? 
+Ans. git clone is used for copy remote repository on your local machine.
+
+imp.Q8. What is ‘git add’?
+Ans.  add test script in your remote repository.
+      git add . -> add all file 
+	  git add file name -> add one file
+	  
+imp.Q09. What is Staging Area? 
+Ans. 1] Staging area means temporary area.
+     2]	In laptop I Created three files but two files is stable.
+     3] These two files I want add staging area I use command -> git add 
+	    filename
+     4] Then it goes staging area.
+     5] when I use command -> git commits -m"two files".
+     6] It goes git repository.
+
+imp.Q10. What is the use of ‘git log’?
+Ans. 1] git log command is used for view history in git.
+     2] It show what changes and who the change.
+     3] As a tester I used check changes in test script, track past 
+	    version.
+     4] Understand the progress test case development.
+
+imp.Q11. How can we add modified/updated/edited files to the staging area 
+         and commit then at the same time?
+Ans  1] Add modified and commited files in same time.
+     2] I used -> git commit -am "first commit"
+	 3] This command add modified in staging area and save in one step.
+	 4] When I updated test script I used this command.
+
+Q12. How to edit an incorrect commit message in Git? Or How can you fix 
+     a broken commit?
+Ans  1] When I make mistake commit message.
+     2] I use "git commit --amend"
+     3] This is helpful for when I write wrong message.
+
+Q13. How to get back a commit to staging area?
+Ans. When I want get file in staging area I use -> git reset --soft HEAD~1
+
+Q14. How to get back a file from staging area to working area?
+Ans. 1] If I mistakly add files in staging area.
+     2] I want get back in working area 
+	 3] I used "git reset<filename>"
+	 
+Q15. How to get back a commit to work area?
+Ans. 1] If I add file commit 
+     2] I want add some line.
+     3] I used "git reset --mixed HEAD~1"
+     4] This command get back to file commit to working directory.
+
+imp.Q16. What is git reset?
+Ans. If I add wrong file I use "git reset" command it remove staging area.
+
+imp.Q17. What is ‘head’ in git and how many heads can be created in a 
+         repository?
+Ans. 'head' tells which latest branch you are working.
+      If I switch main branch to master branch.
+	  So it point master branch.
+	  
+imp.Q18. What is .gitignore file?
+Ans. .gitignore file I used for ignore files like test report, log files, 
+     do not need version controlled.
+
+imp.Q19. How to see the difference between 2 commits?
+Ans. To see difference between two commits.
+     I use "git diff <commits1> <commits2>"
+
+Q20. When file have staging area or file have committed if file is deleted 
+     in local repository unfortunately how to get back that file to 
+	 staging area?
+Ans. I accidently delete a file So I already commited.
+     I use git "# git checkout --<file_name>"
+     It can be store my working directory.
+     Then I add staging area.
+
+imp.Q21. How to create a branch?
+Ans. 1] Create new branch I used -> git branch "branch-name".
+     2] I used this branch add new test case, bug fix without effecting 
+	    main code.
+     3] I switch other branch using "git checkout branch-name" this 
+	    command.
+     
+Q22. How to checkout to branch?	 
+Ans. I switch to current branch to another branch. 
+     git checkout "branch-name"
+	 
+imp.Q23. How to create branch and switch in one step?
+Ans. "git checkout -b <branch_name>" this command create and switch  
+     in one step.
+	 
+Q24. How do you rename the local branch?
+Ans. If I write wrong name branch then I want rename it.
+     I used "git branch -m old-name new-name" this command.	 
+	 
+imp.Q25. How to see the branch list?
+Ans. If I want to check how many brach is their
+     I used "git branch " this command.
+
+Q26. How to see the remote branch list?
+Ans. To see how many remote branch is their.
+     I used "git branch -r" this command.
+
+Q27. How to see the local and remote branch list?
+Ans. git branch -a	 
+
+imp.Q28. How to delete a branch?
+Ans. # git branch -d <branch_name>
+		Or
+	 # git branch -D <branch_name>
+	 
+Q29. How to delete a Remote Branch? 
+Ans. git push origin -d <branch_name>
+
+Q30. How to see the difference between 2 branches
+Ans. git diff <branch1>..<branch2 >
+
+imp.Q31. What is git push? 
+Ans. Send the code computer to github (remote repository).
+
+imp.Q32. How do you push the files to master branch in remote repo?
+Ans. If I send the code computer to github (remote repository). 
+     I used "git push origin master" this command.
+
+imp.Q33. How do you push files from local to particular branch in remote 
+         repo?
+Ans. git push origin <branch_name> 
+
+imp.Q34. How to push new branch and its data to remote repository?
+Ans. git push <main> <master>
+
+imp.Q35. What is git pull?
+Ans. Get back latest code from github to local machine.
+
+Q36. How do you pull a file from particular remote branch?
+Ans. git pull origin main
+
+Q37. How do you download a remote branch to local without merge?
+Ans. 1] If I want to download a remote branch but not merge it. 
+        I use "git fetch origin branch-name" command.
+     2] Create and switch to local branch "git checkout -b"
+     3] Before merge this helps me for review.
+
+Q38. What is git Fetch?
+Ans. I use "git fetch" download latest changes from github into my local    
+     git database without merging them. 
+	 This helps for what code change it I review it. 
+     Like update test cases before I merge them into my work.
+
+Q39. What is difference between git clone & git pull?
+Ans. git clone  
+     --------
+     1] "git clone" command Download entire project from github to my 
+	     local machine.
+     2] "git pull" command is used if some change in my code. 	 
+
+imp.Q40. What is git merge?
+Ans. 1] I am in main branch.
+     2] My teamate create one brach which is name is features-login.
+     3] They can add test cases and commited works.
+         
+    git checkout main        # Step 1: Go to main branch
+	git pull origin main     # Step 2: Get the latest main branch
+	git merge feature-login  # Step 3: Merge the branch into main
+	
+imp.Q41. What is git conflict? What is the scenario you will get git 
+         conflict error?
+Ans. Me and my team mate working same file which name is loginTest.
+     Both edited same line. We commited and push same line. 
+     Now git confused which version to keep. That is git conflict.
+
+imp.Q42. How do you resolve merge conflict?
+Ans.  Step 1: Open the File with Conflict
+		Open LoginTest.java
+		You will see something like this:
+		
+		<<<<<<< HEAD
+			String username = "user1";
+			=======
+			String username = "admin123";
+			          >>>>>>> feature/login
+		HEAD section → Your current branch code (main)
+        feature/login section → The other branch's code	
+
+      Step 2: Choose or Combine the Correct Code
+      You manually edit and keep what’s correct	 
+      String username = "admin123";
+      
+	  Or combine both (if needed):
+	  String username = "admin123"; // was user1 before
+       
+	  Then delete these symbols:
+	  <<<<<<<, =======, >>>>>>>
+
+      Step 3: Stage and Commit the Resolved File
+	  git add LoginTest.java
+      git commit -m "Resolved merge conflict in LoginTest.java"
+	  
+Q43. How do you skip from merge conflict?
+Ans. #git merge --abort	  
+
+Q44. What is the function of ‘git rm’? 
+Ans. "git rm" delete file from git repository. I used when I add log file      
+     by mistake.
+
+Q45. How will you know in GIT if a branch has been already merged into 
+     master?
+Ans. Check branch merge into master I use git branch --merged.
+     It gives me confirm my test script integrated before delete.
+
+imp.Q46. What is branching? What is the purpose of branching in GIT? 
+Ans. 1] Without effecting main project I create branch.
+     2] So I add test cases or some changes I can do.
+     3] I create feature branch add login test cases.
+     4] I test and verified I merge back on main branch. 
+     5] If we work this type its manageble, safe and clean.
+
+Q47. What is the criteria u merge two branches?
+Ans. If code passed is working correctly, all test cases pass and branch 
+     is reviewed and update with latest branch. I also ensure no merge 
+     conflict. As a tester I validate everything then I merge it.
+
+imp.Q48. Describe branching strategy you have used?	 
+Ans. In my project we follow simple and clear branching strategy.
+        
+		main      ->  branch for production-ready code
+        develop   ->  branch for ongoing development
+        feature/  ->  branches for new features or test scripts
+        bugfix/   ->  branches for fixing bugs
+        release/  ->  branches for preparing a release
+		
+	 As a tester I create feature branch to write automation script. 
+     After complete and testing test script I use pull request(PR)
+     merge into develop branch. One review and test in qa. It merge into    
+     main during release.
+
+imp. Q49. What is git stash?
+Ans. I writing my test script sudden I switch branch without commiting
+     In that time I use "git stash". Later I restore change using 
+	 'git stash pop'. It help me creating unnecessary commits.
+	 
+imp.Q50. When we use git Stash?
+Ans. I use 'git stash' When middle of writing test cases and I need to   
+     temporary save changes without commiting them. It allow switch branch  
+	 pull latest code safely. Later I use git stash pop get changes back 
+     and continue work.
+
+Q51. What is another option for merging in git?
+Ans. # git rebasing command is an alternative to merging in git.
+
+Q52. What is difference between git merge and git rebase?
+Ans. 
+
+      | Feature           | `git merge`                              | `git rebase`                                |
+| ----------------- | ---------------------------------------- | ------------------------------------------- |
+| Commit history    | Keeps branch history + merge commit      | Rewrites commit history (linear)            |
+| Extra commit      | Yes (`merge commit`)                     | No                                          |
+| Use case          | Team collaboration, keeping full history | Clean up before final merge                 |
+| Conflict handling | During merge                             | During rebase                               |
+| Safety            | Very safe                                | Must be careful if rebasing shared branches |
+
+Q53.  How do you undo the last commit?
+Ans. # git revert <commit_id>
+
+Q54.  How to Change the URL for a remote Git repository?
+Ans. # git remote set-url origin git://this.is.new.url
+
+imp.Q55. What is pull request?
+Ans. A pull request is used merge code one branch to another branch.
+     Before add main branch I used to code reviewe it. ensure the code 
+	 work fine or not. It help us maitain the code quality and 
+	 collabration.
+	 
+	 
+	 
+	 

@@ -1,0 +1,125 @@
+Q1. Tell me your roles and responsibilities.
+Ans. 
+
+I have 4 years of experience as a software tester. I have experience 
+in manual and automation testing.
+
+Manual Testing : 
+I read requirement and anlysis them. Then I write test cases. I test 
+website or mobile app check everything correct or not. I perfome differnt
+types of testing smoke, retesting, regression and funtional testing.
+If I find a bug report in jira. I test APIs using postman and check 
+database using SQL queries. I give daily or weekly meeting and give status
+updates.
+
+Automation Testing : 	 
+I write test script using selenium webdriver with java. 
+I follow Page Object Model (POM) write clean code.
+Use testng run tests and create tests reports.
+Maven for managing project and git for storage code.
+Use jenkins run tests automatically. 
+Automate mobile app using appium and run tests emulator.
+I find element using xpath and handle dropdown, popups and windows.
+
+Q2. What is hybrid testing framework? List the frameworks used in 
+    your project?
+Ans. I have work on hybrid framework using Selenium, Java, TestNG and 
+        Maven.
+	 
+	 In src/test/java
+1. Page Object Model [POM]
+-> * We create classes for each web pages. 
+   * In this classes locators and methods. 
+   * That methods perfome action on locators like click, sendkeys, etc.
+
+2. test_base
+-> In BaseClass Launch browser, Close Browser and some common setup. 
+
+3. test_cases
+-> In this package their are test scripts. Each script likes loginTest,
+   searchTest, etc.
+
+4. Utilities
+-> Utiliti package classes is helping nature. Like ExcelUtility, 
+    ExtentReportManager, DataProvider.
+
+In src/test/resources
+-> log4j2.xml file logs the message during execution time.
+ 
+Config.properties
+-> Inside the file browser name, url, username, password and other 
+   setting.
+
+We follow data driven testing using excel 
+We read test data like username, password from excel using apche poi.
+
+We use testNg xml file using parallel test.
+
+Q3. How much % of your application is automated? 
+Ans.  Currently 30 to 40 % test cases we have to automated.
+      We mainly automate stable and repetative flow like smoke and 
+      regression. For newly deploy or dynamic module we still do 
+      manual testing.
+
+Q4.   If a captcha is present in your project, how do you automate it?	 
+Ans.  We do not automate captcha.
+
+Q5.   List all the challenges faced in your project.
+Ans.  We face many realtime challenges like dynamic locators, frequent UI
+      changes and sync issues. But we solve it good xpath strategies, 
+      waits and making our framework more stable and reusable.
+	
+Q6.   How do you report if there is a bug in the software?	
+Ans.  When I find bug, I first reproduce it, collect proof like screenshot
+      or logs, and then log in jira with clear steps.Then I asign 
+	  developer and follow util it fixed.
+	 
+Q7.   When do you start writing test cases/test scripts?
+Ans.  1] One requirement document is clear. 
+      2] Understand new feature in sprint planning meeting.	  
+      3] For UI feature I wait UI design.
+      4] Backend validations I check API contract. 
+      5] Developlment and testing both work in same time. So testing is 
+	     ready as soon as development.
+      6] Once acceptance criteria is clear and approve by product owner.	
+		
+Q8. According to you, which was the most complex part of the project from 
+    a testing point of view.
+Ans. In my project, the most difficult part was testing third-party APIs, 
+     like payment or login APIs.These APIs were not created by our team, 
+	 so we had no control if they were slow or gave wrong responses.
+     Sometimes, the API failed, and it was hard to find the reason.
+     Also, they used tokens and security things like OAuth 2.0, which 
+	 were not easy to test.
+
+	So it was a bit complex. But we handled it like this:
+	We used mock responses (fake APIs) for testing
+	We added retry logic if the API was slow
+	We checked the API response data properly using validations.
+
+Q9. How did you test your project?	 
+Ans. 1] I test the project manual and automation.
+     2] Follow the step by step proccess
+     3] First understand the requirement.
+     4] Writing the test cases, execute them if any bug found I asign to 
+	    developer. Developer fix it finally I perfome retesting and 
+		regression testing.
+
+Q10. How many test cases have you designed? How many do you write in 
+     a day?		
+Ans. 1] I have 4 years of experience. Manual and automation.
+     2] In manual I designed 600 to 800 test cases for different modules.
+     3] For automation I write 250 to 300 scripts for smoke and regression.
+     4] For daily basis manual test cases design 10 to 15 and 
+	    automation 3 to 5 scripts depending on the complexity.
+		
+Q11. How many bugs did you find?	
+Ans. 1] In my 4 years of experience I have found 250 to 300 bugs.
+     2] 180 bug manual sides and 70 to 80 bugs I found automtion sides.
+	 3] Most of them function and regression.
+
+Q12. Tell me about any high severity bugs that you found.
+Ans. 1] I found I severity bug payment deducted but order not placed.
+     2] It is critical issues for business. That why I asign to the 
+	    developer. 
+	 

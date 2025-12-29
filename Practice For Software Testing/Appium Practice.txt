@@ -1,0 +1,364 @@
+1] Scroll appium
+-> Approach 1
+   -----------
+   driver.findElement(AppiumBy.androidUIautomator("new UiScrollable(new 
+   UiSelector ()).scrollIntoView(text('Views'))")).click();
+   
+   I use uiautomator until scroll visible specific element.
+   Scroll until I see 'Views', then click it. 
+   
+   Approach 2
+   ----------
+   boolean canScollMore;
+   do {
+    canScollMore = (Boolean) ((JavascriptExecutor) driver).executeScript(
+	"mobile" : "scrollGestures",
+	ImmutableMap.of(
+	"left", 100,
+	"top" , 100,
+	"width", 200,
+	"height", 200,
+	"direction", down,
+	"percentage", 3.0
+	)
+);
+
+} while (canScollMore);
+
+
+I use scrollGestures in appium mobile gesture.
+It scroll again and again until nothing to left.
+
+WebElement source = driver.findElement(By.xpath("xpathId"));
+((JavascriptExecutor) driver).executeScript (
+"mobile" : "dragGesture", //Appium command for dragging
+ImmutableMap.of (
+"elementId" , ((RemoteWebElement) source).getId(), //source elementId
+"endX", 712, //drop x co-ordinate
+"endY", 639 //drop y co-ordinate
+));
+
+DeviationRotation landscape = new DeviationRotation (0,0,90);
+landscape.rotate(landscape);
+
+((JavascriptExecutor) driver).executeScript(
+"mobile : swipeGesture",
+ImmutableMap.of(
+"elementId" , ((RemoteWebElement) ele).getId(),
+"direction" , direction,
+"percentage" , 0.75
+));
+--------------------------------------------------------------------------
+                        Practice -2 
+--------------------------------------------------------------------------
+
+1] driver.findElement(AppiumBy.androidUIautomator(
+        "new UiScrollable(new UiSelector()).scrollIntoView(text('Views')"
+		)).click();
+
+2] driver.findElement(AppiumBy.androidUIautomator(
+      "new UiScrollable ( new UiSelector()).scrollIntoView(text('Views'))"
+    )).click();
+
+3] driver.findElement(AppiumBy.androidUIautomator(
+   "new UiScrollable ( new UiSelector()).scrollIntoView ( text('Views'))"
+   )).click(); 
+
+4] driver.findElement(AppiumBy.androidUIautomator(
+   "new UiScrollable(new UiSelector()).scrollIntoView(text('Views')"
+    )).click();   
+		
+5] driver.findElement(AppiumBy.androidUIautomator(
+    "new UiScrollable( new UiSelector()).scrollIntoView(text('Views')"
+	)).click();
+
+
+6] driver.findElement(AppiumBy.androidUiautomator(
+    "new UiScrollable( new UiSelector()).scrollIntoView(text('Views')"
+   )).click(); 
+   
+   
+7]  driver.findElement(AppiumBy.androidUiautomator( 
+    "new UiScrollable (new UiSelector()).scrollIntoView(text('Views'))"
+    )).click();
+
+8]  driver.findElement(AppiumBy.androidUiautomator(
+    "new UiScrollable (new UiSelector()).scrollIntoView(text('Views'))"
+    )).click();	
+	
+	
+	boolean canscrollMore;//scrollong possible or nothing
+	do {   //start scrolling at once.
+	canScollMore=(boolean)((JavascriptExecutor)driver ) .executeScript (
+	"mobileGesture: scrollGestures", //use appium scroll gesture
+	"left",100 // start x position is 100
+	"top",100 // start y position is 100
+	"width",200 // scroll area width is 200
+    "height", 200 // scroll area height is 200	
+	"direction", down // scrolling direction is down
+	"percentage",3.0// scroll little is 3%
+	)
+	);
+	
+	} while (canScollMore);
+	
+	this loop scroll until appium fail.
+	
+	
+	
+	boolean canScrollMore; // scroll or not.
+	do { // scrolling once
+	canScrollMore = (Boolean)((JavascriptExecutor) driver).executeScript (
+	"Mobile : ScrollGesture" //use appium scroll gesture
+	ImmutableMap.of (         // use appium scroll gesture.
+	"left" , 100  // start x position is 100
+    "top" , 100 // start y position is 100
+    "width" , 200 // scroll area width is 200
+    "height" , 200 // scroll area height is 200
+    "direction", down, // scroll direction is down.
+	"percentage",3.0// percentage is 3%
+	)
+	);
+	
+	} while(canscrollMore);//loop until return false.
+	
+	
+	boolean canScrollMore;//scroll or not.
+	do {   //scroll at once
+	canScrollMore=(boolean) ((JavascriptExecutor) driver).executeScript(
+	"mobile": scrollGesture // appium scroll mobile gesture
+    ImmutableMap.of (
+    "left",100, // start x position is 100
+    "top",100, // start y position is 100
+    "width", 200, // scrooll width area is 200
+    "height", 200 // scroll height area is 200
+    "direction",  down, // scroll direction is down
+    "percentage", 3.0 // percentage is 3%
+  )
+);
+}
+while(canScrollMore) // loop until false true  
+	
+	boolean canScrollMore;  // scroll or not.
+	do {  // scroll at once.
+	canScrollMore= (boolean) ((JavascriptExecutor) driver).execteScript (
+	"mobile": scrollGesture // appium scroll Gesture
+	ImmutableMap.of (
+	"top", 100, // x position is 100
+	"left",100, // y position is 100
+	"width",200, // scroll area width is 200
+	"height",200, // scroll area height is 200
+	"direction", down,// scroll direction is down
+	"percentage", 3.0 // scroll little 3%
+	)
+	);
+	}
+	while(canScrollMore) // scroll until loo false
+	
+	
+	driver.findElement(AppiumBy.androideUiAutomator( 
+	"new UiScrollable(new UiSelector()).scrollIntoView(text('Views'))")).click();
+	
+	
+	boolean canScrollMore;
+	do { 
+	canScrollMore=(Boolean)(JavascriptExecutor)driver).executeScript(
+	"mobile": ScrollGesture
+	Imutable.of (
+	"left",100,
+	"top",100,
+	"width",200,
+	"height",200,
+	"direction", down,
+	"percentage",3.0
+	
+	)
+	);
+	} while (canScrollMore)
+	
+	driver.findElement(AppiumBy.androideUIAtomator((
+	"new UiScrollable( new UiSelector()).scrollIntoView(text('Views'))"
+	)).click();
+	
+	boolean canScrollMore;
+	do {
+	       canScrollMore= (booean)((JavascriptExecutor) driver).execteScript (
+		   "mobile: scrollGesture",
+	       ImmutableMap.of (
+		   "left",100,
+		   "top",100,
+		   "width",200,
+		   "height",200,
+		   "percentage",3.0
+		   "direction",down
+		   )
+		   );
+		   }
+		   while(canScollMore);
+		   
+		((JavascriptExecutor) driver).executeScript(
+        "mobile:dragGesture",
+        ImmutableMap.of(
+        "elementId",((RemoteWebElement) source).getId(),
+        "endX",700, // x co-ordinate drop
+        "endY",600, // y co-ordinate drop 
+        ));		
+		
+		((Javascriptexecutor) driver).executeScript(
+        "mobile: dragGesture",
+        ImmutableMap.of(
+        "elementId", ((RemoteWebElement) source).getId(),
+        "endX", 700,
+        "endY",600,
+      ));
+
+
+driver.findElement(AppiumBy.androideUIAtomator(
+"new UiScrollable (new UiSelector().scrollIntoView(text('Views')))")).click();
+
+boolean canScrollMore;
+do {
+      canScollMore=(JavascriptExecutor) driver).execteScript(
+      "mobile: ScrollGesture",
+      ImmutableMap(
+      "left",100,
+      "top",100,
+      "width",200,
+	  "height",200,
+      "percentage",3.0,
+      "direction",down
+	  )
+	  );
+}
+     while (canScrollMore);	  
+	 
+	 ((JavascriptExecutor) driver ).execteScript (
+	 "mobile : dragGesture",
+	 ImmutableMap.of(
+	 "elementId",((RemoteWebElemenet) source).getId(),
+	 "endX",700,
+     "endY",600
+));
+
+((JavascriptExecutor) driver).execteScript(
+"Mobile:swipeGesture",
+ImmutableMap.of(
+"elementId", ((RemoteWebElemenet) ele).getId(),
+"direction", direction,
+"percentage",0.75
+));
+
+
+
+
+
+
+
+
+
+
+
+
+
+	 
+		   
+		   
+		   
+		   
+		   
+		   
+		   
+		   
+		   
+		   
+		   
+		   
+		   
+		   
+		   
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+
+
+
+						
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+    		
+   
+   
+   
+   
+   
+   
+   
+   
+   

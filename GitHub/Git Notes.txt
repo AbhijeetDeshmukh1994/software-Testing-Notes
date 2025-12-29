@@ -1,0 +1,4 @@
+*  How to do First Commit in Git | First Git Commit
+->
+    In local machine open git bash and run git init
+	Then run git status,  

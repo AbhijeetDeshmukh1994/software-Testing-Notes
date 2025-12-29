@@ -1,0 +1,667 @@
+Q01. What is client and server? 
+Ans. client -> client means send request to api.
+     server -> server means getback to response to response.
+	 
+Q02. What is client archetecture?
+Ans. client archetecture means how client (postman/ browser/webapplication) 
+     communicate to server.
+	 
+Q03. What is api ?
+Ans. Two diff. application talk to each other with help of api. 
+
+Q04. What is postman?
+Ans. test the api manually.
+
+Q05. What is workspace?
+Ans. area where we have maintaine the file.
+
+Q06. What is collection?
+Ans. In collection number of folder and http request.
+
+Q7. Explain http request.
+Ans. get -> read data to server.
+     post -> send new data to server. 
+	 put -> update total data existing record.
+	 patch -> update some data existing record. 
+	 delete -> delete entire data.
+	 
+Q8. Explain the get request?
+Ans. 1] get request means read data through the server.
+     2] In get request we have to validate status code, header, body and 
+	    cookies. 
+	 3] If we want validate test results then we have to use scripts
+	    section.
+		
+Q9. Explain the post request?
+Ans. When we send post request it compulsary add payload body.	
+     1] In post request we have to validate body, header, status code and
+        coockies
+     2] We have add some validation we get result in result section.
+
+Q10. Explain the put request?
+Ans. 1] In put request also we have to validate header, coockies, status 
+        code response body.
+     2] Validate full data change or not.
+	 
+Q11. Explain patch request?
+Ans. We have to validate header, coockies, body and response time.
+     Validate partial data change or not.
+     Validate test results using scripts section.
+
+Q12. What is json?	 
+Ans. json stands for javascript object notaion formate.
+     when client and server talk to each other they use json language.
+     this is key-value pair data.
+     when we transfer data through network we json language. 
+
+Q13. tell me different between xml and json.
+Ans.   
+       json
+       ----
+	   1] json simple for read and write.
+	   2] json support array.
+	   3] json file is more readble than xml.
+	   4] it support only text and number datatype.
+	   
+	   xml
+	   ---
+	   1] xml complex read and write.
+	   2] xml not support array.
+	   3] xml file not human readble than json.
+	   4] it support text, number, image, etc.
+	   
+Q14. How we extract data from json?
+Ans. 
+
+Q15. How do you write JSON?
+Ans. 
+
+     { 
+	 "full name" : "Abhijeet Deshmukh",
+	 "designation" : "Qa Engineer",
+	 "id": 23
+	}	 
+1] json support key-value pair.
+2] Key and value separate by collon [:]	
+3] coma means continue[,]
+4] datatype is number.
+
+Q16. How can you validate status code in Postman?
+Ans. 
+
+Q17. How do you verify the response headers in Postman?
+Ans.
+
+Q18. How do you validate cookies in API response?
+Ans.
+
+Q19. How do you validate response body (data type and field values)?
+Ans. 1] check datatype [ what type of value it is ]
+      
+	  {
+	    "Name" : "Abhijeet",
+		"Age" : 30,
+		"isActive" : true
+	  }
+	   
+	   * name should be string.
+       * datatype should be number.
+       * isActive should be boolean.
+
+     2] check field values  [ what value is return ]
+	 
+	  We also check: 
+	        value is correct.
+			value as expected.
+	  age should not be negative.
+	  isActive should be true if user active.
+	  name should not be empty.
+	  
+Q18. How do you check if an array contains specific values in Postman?
+Ans. 
+
+
+pm.test("validate status code is 200", () =>  {
+pm.response.to.have.status(200);
+});
+
+pm.test("validate status code is 200 and 201", () => {
+pm.expected(pm.response.code).to.be.oneOf([200, 201]);
+});
+
+pm.test("content type is application/json" ()=> {
+pm.response.to.have.header("Content-Type");
+pm.expect(pm.response.headers.get("Content-Type")).to.equal
+("application/json; charset=utf-8");
+});
+
+pm.test("cockie 'language' is present", () => {
+pm.expect(pm.cookies.has('language')).to.be.true;
+} );
+
+		pm.test("check banana fruits in array" function() {
+		var jsonData = pm.response.json(); 
+		pm.expect(jsonData.fruits).to.include("banana");
+		});
+		
+		pm.test("check in array banana and apple", () function () {
+		var jsonData = pm.response.json();
+		pm.expect(jsonData).to.members(["apple","mango"]);
+		});
+		
+		pm.test("Validat name field", function () {
+		var jsonData = pm.response.json();
+        pm.expect(jsonData.name).to.equal("Abhijeet");
+		});
+		
+		const schema = {
+		  "type": "object",
+		  "properties": {
+			"name": { "type": "string" },
+			"age": { "type": "number" },
+			"isActive": { "type": "boolean" }
+		  },
+		  "required": ["name", "age", "isActive"]
+         }
+		
+		
+		pm.test("validate json schema" () {
+		pm.response.to.have.jsonSchema(schema);
+		});
+		
+_________________________________________________________________________		
+			
+			Practice 2
+_________________________________________________________________________
+
+client means who send the request.
+server means who give the response.
+
+client archetecture means how client[postman, browser/webapplication] 
+communicate to server.
+1] client - send the request
+2] server - process the request
+3] database - store the data.
+
+Two different application talk to each other with help of api.
+
+Test the api manually.
+
+workspace means store the file and saved it.
+
+collection is number of folder and http request.
+
+get - read data
+post - new data
+put - update total data
+patch - update some data
+delete - delete entire data
+
+pm.test("Status code is 200 ", () => {
+pm.response.to.have.status(200);
+});
+
+pm.test("Status code is 200 or 201",() => {
+pm.expect(pm.response.code).to.be.oneOf([200,201]);
+});
+
+pm.test("content type is appliction/json", () => {
+pm.response.to.have.header("Content-Type");
+pm.expect(pm.response.headers.get("Content-Type")).to.eql(
+"application/json; charset=utf-8"); 
+ });
+ 
+pm.test("coockies 'language' present or not" ()=> {
+pm.expect(pm.cockies.has('language')).to.be.true;
+});
+
+pm.test("check banana  is present in array " function () {
+var jsonData = pm.response.json();
+pm.expect(jsonData.fruits).to.include("banana");
+});
+
+pm.test("check banana and apple is present in array " function () {
+var jsonData = pm.response.json();
+pm.expect(jsonData.fruits).to.include.members[("banana","apple")];
+});
+
+     {
+		  "name": "Abhijeet",
+		  "age": 30,
+		  "isActive": true
+     }
+	 
+	 pm.("validate the name field" function() {
+	 var jsonData = pm.response.json;
+     pm.expect(jsonData.name).to.equal("Abhijeet");
+	 
+	 pm.("validate the name field" function() {
+	 var jsonData = pm.response.json;
+     pm.expect(jsonData.age).to.equal(30);
+	 
+	pm.test("status code is 200" () =>
+	pm.response.to.have.status(200);
+	});
+	
+	1] we send get request
+	2] we store userid
+    let jsonData = pm.response.json	();
+	pm.enviroment.expect("userId", jsonData.userId);
+	
+	Use {{userId}} in next api request.
+	
+	let jsonData = pm.response.json();
+	pm.expect(jsonData.name).to.equal("Abhijeet");
+	
+	let jsonData = pm.response.json();
+	pm.expect(jsonData.fruits).to.include("banana");
+	
+	pm.test(" check content type " , function() {
+	pm.response.to.have.header("Content-Type");
+	});
+	
+	pm.test("check coockies present", function() {
+	pm.expect(pm.cockies.has('session')).to.be.true;
+--------------------------------------------------------------------------
+                      Practice -3
+--------------------------------------------------------------------------
+pm.test ("Status code is 200", () =>
+pm.response.to.have.status(200);
+});
+
+let jsonData = pm.response.json();
+let userId = jsonData.data.id;
+console.log(userId);
+--------------------------------------------------------------------------
+pm.test("Validate status code is 200", =>
+pm.response.to.have.status(200);
+});
+
+1] send get requestion
+2] capture the value from response userId.
+    let jsonData = pm.response.json();
+   pm.enviroment.set("userId", jsonData.userid);
+3] user userId in next api.
+
+let jsonData = pm.response.json(); 
+pm.expect(jsonData.name).to.equal("Abhijeet");
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.be.a("String");
+pm.expect(jsonData.age).to.be.a(23);
+
+pm.expect(jsonData.fruits).to.include("Apple");
+
+pm.test("Schema is valid", function() {
+pm.response.to.have.jsonSchema(schema);
+});  
+
+send Post req.
+capture user id
+let res = pm.response.json();
+pm.enviroment.set("UserId", res.userId);
+Get - > use get request in 2 second time.
+
+_________________________________________________________________________
+Practice
+_________________________________________________________________________
+
+pm.test("Status code is 200" function() {
+pm.response.to.have.status(200);
+});
+
+send get req.
+capture the user id from response
+
+let jsonData = pm.response.json();
+pm.enviroment.set("userData",jsonData.userId);
+
+let jsonData=pm.response.json();
+pm.expect(jsonData.name).to.eql("Abhijeet");
+
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.include("banana");
+
+pm.test("Check Content-Type", function () {
+pm.response.to.have.header("Content-Type");
+)};
+
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.be.a(String);
+pm.expect(jsonData.age).to.be.a(number);
+
+const schema = {
+  type: "object",
+  properties: {
+    name: { type: "string" },
+    age: { type: "number" },
+    isActive: { type: "boolean" }
+  },
+  required: ["name", "age", "isActive"]
+};
+
+pm.test("Validate schema", function() {
+pm.response.to.have.jsonSchema(schema); 
+});
+-------------------------------------------------------------------------
+
+pm.test("Status Code is 200", function() {
+pm.response.to.have.status(200);
+});
+
+send get request
+
+capture userId value in response body.
+
+let jsonData = pm.response.json();
+pm.enviroment.set("UserId",jsonData.userId );
+
+Use {{UserId}} for next api.
+
+set get request
+capture userid through response body
+
+let jsonData = pm.response.json();
+pm.enviroment.set("UserId",jsonData.userId);
+
+{{UserId}} for next api.
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.equal("Abhijeet");
+_________________________________________________________________________
+
+
+pm.test("Status code is 200" function() => {
+pm.response.to.have.status(200);
+)};
+
+1] 1st send get request.
+2] get userid from response body.
+3] let jsonData = pm.response.jason();
+   set.enviroment("userid",jsonData.userid);
+4] use {{userid}} next api.
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.equal("Abhijeet);
+
+pm.test("Check content-type" function()=> {
+pm.response.to.have.headers("Content-type");
+)}:
+
+pm.test("coockie is present"  function() {
+pm.expect(pm.cockies.has('session')).to.be.true;
+)};
+
+check 1 : data type
+name is present
+age is value
+active is boolean.
+
+check 2 : field values
+name is string formate
+age is not negative.
+active is not empty.
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.be.above("String");
+pm.expect(jsonData.age).to.be.above(0);
+
+{ "fruits": ["apple", "banana", "mango"] }
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.fruits).to.include("banana");
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.equal("Abhijeet");
+pm.expect(jsonData.string).to.equal(30);
+pm.expect(jsonData.boolean).to.equal(true);
+
+
+const schema =
+ {
+  type: "object",
+  properties: {
+    name: { type: "string" },
+    age: { type: "number" },
+    isActive: { type: "boolean" }
+  },
+  required: ["name", "age", "isActive"]
+};
+
+
+pm.test("Schema is valid", function() {
+pm.response.to.have.jsonSchema(schema);
+)};
+
+-------------------------------------------------------------------------
+
+
+ 1. What is an API
+ -> Two diff application talk to each other with the help of api. 
+    If you go restau
+ 2. What is Postman?
+ 3. What is a GET request?
+ 4. What is a POST request?
+ 5. What is the difference between GET and POST?
+ 6. What do you check in a GET request response?
+ 7. What is status code 200 / 201 / 400 / 401 / 500?
+ 8. How do you validate status code in Postman?
+ 9. How to capture a value from one API and use in another (API chaining)?
+ 10. How to validate specific field in response?
+ 11. What is Bearer Token?
+ 12. Where do we use the token in Postman?
+ 13. What is a pre-request script?
+ 14. What is a test script in Postman?
+ 15. How to check if array has a value?
+ 16. What is JSON?
+ 17. How do you check response headers in Postman?
+ 18. How do you check cookies in API response?
+ 19. How do you check data type and field values in JSON?
+ 20. How do you check array contains specific value?
+ 21. How to validate specific JSON fields in response?
+ 22. What is JSON Schema? What is JSON Schema validation?
+ 23. What is the use of Pre-request and Test Scripts in Postman?
+ 24. Why we write pre-request/test scripts at different levels?
+ 25. What are different types of variables in Postman?
+ 26. Where can we create variables in Postman?
+ 27. Use of global, environment, collection, and local variables?
+ 28. How to delete (unset) a variable in Postman?
+ 29. How to access variable values in script?
+ 30. What is API Chaining?
+ 31. How to capture API response and use in another request?
+ 32. API Chaining Flow in Simple Steps
+ 33. What is Authorization in API?
+ 34. What is OAuth 2.0?
+ 
+ 
+ 
+pm.test("Status code is 200", function() 
+pm.response.to.have.status(200);
+)};
+
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.name).to.equal("Abhijeet");
+
+
+let jsonData = pm.response.json();
+pm.expect(jsonData.fruits).to.include("banana");
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+	
+	
+	 
+	 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+	  
+
+
+
+
+
+
+
+
+
+	  
+	  
+      	  
+			
+	   
+	   
+    	 
+       	  
+    	 
+
+
+ 
+	 
+	 
+	 
+     	 

@@ -1,0 +1,202 @@
+imp.Q1.] What is Jenkins and why is it used in automation testing?
+Ans. 1] Jenkins is open-sorce automation tools.
+     2] In my project we use jenkins run test cases automatically.
+	 3] It give quick feedback and save time. Our applicaion working or 
+	    not.
+	 4] Jenkins also sent email and reports directly.
+	 
+Q2.] What is the difference between Continuous Integration and Continuous 
+     Delivery?
+Ans. 1] CI means developer push the code. Jenkins automatically build 
+        and test everything working fine. CI helps catch the bugs.
+     2] CD means after testing build ready release to production.
+
+    In jenkins we used both CI and CD. Our code tested and ready deploy.
+
+imp.Q3.] How does Jenkins help in CI/CD?
+Ans. Jenkins helps in CI/CD automating everything. 
+     CI :
+     In my project When tester 
+     push code git hub jenkis took code, built it and ran selenium test 
+	 cases. After it automatically create report and sent emails.
+     CD :
+     Jenkins create a ready to release build and deploy our qa environment.
+     So we do not need anything manually. Jenkins handle everything.
+
+imp.Q4.] What is a Jenkins job or project
+Ans. 1] Jenkins job is like task run automatically.
+     2] I create jenkins job pull code from github run test script
+        and create html reports. 
+     3] I used freestyle and pipeline jobs depends on requirement.
+
+Q5.] What is the default port number for Jenkins?
+Ans. Default port number 8080.	 
+
+imp.Q6.] How do you execute your Selenium test cases using Jenkins?
+Ans. In my project we used selenium with maven using testng.
+     I create jenkins freestyle job connect to github and configure it.
+	 and run mvn clean test. 
+	 When I click build now jenkins pull code execute test cases and 
+	 generate test report.
+	 
+imp.Q7.] Have you integrated your automation framework with Jenkins? How?
+Ans. Yes I integrated automation framework with jenkins.
+     I create freestyle job connect github.
+     Jenkins pull the latest code from github.
+     Then I added build step using maven with 'clean test' which run
+      my testng.xml. 
+     After execution jenkins generate report and show the result.
+     This help run automatically.
+
+imp.Q8.] How do you run a GitHub project in Jenkins?
+Ans. 
+     Go to git section paste the github url.
+     
+imp.Q9.] What kind of project do you create in Jenkins to run Maven-based 
+         automation? 
+Ans. I create selenium freestyle project in jenkins.
+     I connect github repo under source code management and use maven  
+     goal clean test to run my test cases. 
+     In another project I used pipeline project Where I write jenkinsfile
+     So my steps is checkout, build, test and generate report.
+
+Q10.] What are the steps to configure a Maven project in Jenkins?
+Ans.  Install maven in jenkins. Then I create freestyle project 
+      connect github repo add build step clean test maven goal.
+      After that I saved it click on build job. Then run automation 
+      script jenkins pull code run maven project and display the result.
+
+imp.Q11.] What plugins do you use in Jenkins as a tester?
+Ans.   1] As a tester use plugins like git, maven, testng result plugins,
+      HTML publisher and email extension in jenkins.
+      2] This plugins helps me run test script, pull code and generate 
+      report.
+      3] I used CI/CD pipeline flow and create attractive extent report.
+      4] Send automatically email.
+
+imp.Q12. How do you schedule your test execution in Jenkins?
+Ans. 
+     Step 1: Open Your Jenkins Job
+     1] Yes I set time my test execution in jenkins.
+     2] Go to jenkins dashboard.
+     3] Click your job
+     4] Click configure	 
+	 
+	 Step 2: Scroll to “Build Triggers” Section
+	 Tick checkbox periodically.
+	 
+	 Step 3: Enter a Cron Expression
+	 0 22 * * *
+     o means oth min., 22 -> 10pm, ***-> everyday
+	 run job everyday 10 pm
+	 
+	 Step 4: Save the Job
+	 Click save button.
+	 jenkins automatically run every night 10 pm.
+	 
+imp.Q13. What is a Jenkins pipeline? Have you used it?
+Ans. 1] Yes we are use jenkins pipeline.
+     2] I created 'Jenkinfile' step by step commands.
+     3] In this commands pull code from github, run test script and 
+        generate report automatically.
+     4] Without give manually effort.
+
+imp.Q14. How do you see the execution results in Jenkins? 
+Ans. 1] After I jenkins job. 
+     2] I go to job page. 
+	 3] Then I open console see the logs.
+	 4] I see test report section, watch it how many pass or fail.
+	 5] This helps quick debug if something goes wrong.
+	 
+imp.Q15. What happens if a build fails? What do you check?
+Ans. 1] If jenkins build fail. I go to fail build and open console output.
+     2] It may issue git failure, maven error or test failure.
+     3] It test failure I check testng report check why its fail 
+     4] If any issue I fix it. Re run the job.
+
+imp.Q16. How does Jenkins pull the code from GitHub?
+Ans. 1] In source code management section I configure url.	 
+	 2] When I run the job jenkins use git clone code from github into
+	    jenkins workspace.
+	 3] If reposetory private github gives access token.
+     4] Once pull code jenkins build and test automatically.
+
+Q17. What section do you configure the GitHub URL in Jenkins?
+Ans. 1] In source code management section I configure url.
+     2] I select git paste it my repository link.
+
+imp.Q18. Do you need to provide GitHub credentials in Jenkins? When?
+Ans. 
+        Go to Job → Configure → Source Code Management → Git
+        Under Credentials → Click Add
+       
+	   Select:
+
+		Kind: Username with Password
+		Username: Your GitHub username
+		Password: Personal Access Token (PAT) (not real password)
+		Click Add, then select it from the dropdown
+	 
+Q19. What is the difference between running tests in local Jenkins vs 
+     remote Jenkins (DevOps Jenkins)?
+Ans. 1] local jenkins means jenkins install our laptop.
+     2] remote jenkins means jenkins install our devops environment.
+        If tester push code github jenkins capture it run test script and 
+        run the code send the report to the team.
+
+Q20. Why do real-time projects always use GitHub instead of local 
+     projects in Jenkins?
+Ans. 1] Local project can access only you not whole team.
+     2] But github repository the code is central place to store. 
+        Whole team work together.
+
+imp.Q21. If your Jenkins job fails, how do you debug the issue?
+Ans. 1] Go to job see the output console. 
+     2] If test cases fails or maven pom.xml cause problem or github url 
+	    error.
+	 3] See the what he tell fix it and run again.
+
+imp.Q22. Where do you check the logs in Jenkins?
+Ans. I check console log under console output section.
+
+Q23. What do the symbols (✔️, ❌, ●) in Jenkins dashboard indicate?
+Ans. ✔️ -> Successful, ❌ -> Failure, ● -> unstable.
+
+imp.Q24. What kind of test cases do you run in Jenkins? Sanity, Regression 
+         or Full Suite?
+Ans. Sanity     -> For quick check after deployment.
+     Regression -> Feature validation and bug checks.
+	 Full Suite -> Before major release I perfome full suite. 
+	 
+imp.Q25. How often do you commit and push code to make sure Jenkins runs 
+         latest tests?
+Ans. 1] I commit and push code after complete new test cases or update.
+     2] Jenkins always run latest version code my test from github.	 
+
+
+
+
+
+
+
+	 
+	
+		
+
+
+
+
+
+
+
+
+
+
+
+
+	 
+     	 
+	 
+	 
+	 
+	 

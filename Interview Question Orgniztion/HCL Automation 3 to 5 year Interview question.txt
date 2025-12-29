@@ -1,0 +1,14 @@
+01] Can tell me about jenkins. How did use it jenkins?
+02] What are different pipelines? 
+03] What are keywords in cucumber?
+04] Open amazon.com, Create feature file select product, click the product   
+   then add to cart.
+05] Can you tell me page object model design pattern.
+06] Explain the waits
+07] When you use implicitly wait and fluent waits.
+08] Which are diff locators you have to use.
+09] Which are diff anotations in testng.
+10] what are data provider anotations?
+11] Where u use opps concept in your framework?
+12] Reporting mechanism used inframework.    
+ 

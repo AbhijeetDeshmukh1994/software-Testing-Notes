@@ -1,0 +1,28 @@
+Q1. Tell me about yourself
+->
+Hi, 
+    My name is Abhijeet Deshmukh. I have 4 years of experience as test 
+	engineer. 
+    My previous orgnization is Smart software services pvt ltd.
+
+    My roles and resposibilities is BRS and test scenario convert them 
+	into test cases and automation script if reqiured.
+    In execution time if I found any defect I asign to developer.
+	If developer fix it then I perfom retesting. I have experience in 
+    Manual testing, Automation testing,  Functional testing, Regression 
+	testing, Smoke testing, Sanity testing, Mobile testing
+    
+    In my previus project I worked on automation testing where we can use 
+	selenium with java using testng. 
+    We have used page object model So, I create classes this class import 
+	them in test script then perfome automation testing.
+    For build management tool we are using maven for version controll we 
+	use git and for our automation job nightly run we can 
+    use jenkins. Validate the api I used postman. For bakend validation I 
+	use mysql. Mobile testing use appium.
+
+    For defect management and test case management we can use JIRA.
+
+    I am working agile environmet we have daily standup call  and we have 
+	2 week sprint cycle. I am part of 10 member
+    5 developer, 3 tester, 1 scrum master, 1 manager.         

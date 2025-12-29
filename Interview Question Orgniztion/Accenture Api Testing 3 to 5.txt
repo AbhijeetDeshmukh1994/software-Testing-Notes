@@ -1,0 +1,6 @@
+Q01. Tell me about yourself.
+Q02. Which tool you test perfome api testing?
+Q04. How do you set enviroment variables in api?
+Q04. What are different http methode perfome in postman?
+Q05. How do you validate response data in postman?
+Q06. 

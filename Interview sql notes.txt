@@ -1,0 +1,372 @@
+
+select * from employee;
+1] Get the ID and name of employees working in project "Banking App"
+  select id,name from employee where project_name= "Banking App"; 
+
+2] Get the different projects available
+-- select distinct project_name from employee;
+
+3] Count of employees working in project "E-Commerce Platform"
+SELECT COUNT(*) 
+FROM employee 
+WHERE project_name = 'E-Commerce Platform';
+
+4] Maximum, minimum, and average salary
+SELECT MAX(salary), MIN(salary), AVG(salary) 
+FROM employee;
+
+ 5]  Employees with salary between 60000 and 75000 
+ SELECT id, salary
+FROM employee
+WHERE salary BETWEEN 60000 AND 75000; 
+
+ 6] Employees from 'Pune' working in project "Banking App" 
+ SELECT id, name, city 
+FROM employee 
+WHERE city='Pune' AND project_name='Banking App'; 
+
+ 7] Employees from 'Delhi' or working on project "Banking App" 
+ SELECT id, name, city, project_name
+ FROM employee 
+ WHERE city='Delhi' OR project_name='Banking App'; 
+
+ 8] Employees working on projects other than "Banking App" 
+ select id, name
+ from employee
+ where project_name='Banking App'; 
+
+ 9] display total salary assuming 10% bonus  
+ select id, name, salary+(salary*0.10) AS total_salary
+ from employee; 
+
+ 10] Employees whose name starts with any 2 characters and then "hn" 
+ select name from employee where name LIKE '__ya%'; 
+
+ 11] Get uppercase name and lowercase city 
+ select UPPER(name), LOWER(city)
+ from employee; 
+
+ 12] Replace space in names with hyphen (if any) 
+ select REPLACE (name, '','-') from employee;  
+
+ 13] Get employees whose name contains 'a' more than once 
+ select name, length(name)-length(replace(name,'a','')) 
+ AS a_count from employee; 
+
+ 14] Get employees with salary ≥ 60000 and ≤ 70000 
+ select name from employee where salary between 60000 and 70000; 
+
+ 15] Fetch employees not assigned to any project 
+ select id, name from employee where project_name IS NULL; 
+
+ 16] Replace space in names with dash -  
+ SELECT REPLACE(name, ' ', '-') 
+FROM employee;
+
+/*17] Find position of string 'an' in employee names*/
+/*select name, instr(name,'an') from employee;*/
+
+/*18] Combine id and salary as one field*/
+/*select concat(id, salary) as combinedvalue from employee;*/
+
+/*19] Get only the first name (text before space)*/
+/*select substring_index(name,'',1) as firstname from employee;*/
+
+/*20] Uppercase name and lowercase city*/
+/*select upper(name), lower(city) from employee;*/
+
+/*21] Count how many times character 'a' appears in each name*/
+/*select name, length(name) - length(replace(name, 'a', '')) as a_count from employee;*/
+
+/*22] Trim leading and trailing spaces from name*/
+/*update employee set name= trim(name);*/
+
+/*23] Update salary: +10% for 'QA Engineer', +5% for 'Test Lead'*/
+/*UPDATE employee 
+SET salary = CASE 
+    WHEN designation = 'QA Engineer' THEN salary * 1.10
+    WHEN designation = 'Test Lead' THEN salary * 1.05
+    ELSE salary
+END;*/
+
+/*24] Employees with no project assigned*/
+/*select * from employee where project_name is null;*/
+
+/*25] Employees with salary between 50000 and 70000*/
+/*select name from employee where salary between 50000 and 70000;*/
+
+/*26] Get current date and time*/
+/*select now();*/
+
+/*27] Employees who joined in 2020 (assuming date_of_joining exists)*/
+/*select * from employee where year (date_of_joining)=2020;*/
+
+/*28] Get all employee records who have a project assigned*/
+/*select * from employee where project_name is not null;*/
+
+/*29] Project-wise count of employees, sorted desc*/
+/*SELECT project_name, COUNT(*) AS emp_count 
+FROM employee 
+GROUP BY project_name 
+ORDER BY emp_count DESC;*/
+
+/*30] Show all employees and their salaries (even if salary is NULL)*/
+/*select id, name, salary from employee;*/
+
+/*31]  Join 3 tables example (assume employee, project, company) */
+/*SELECT e.name, e.salary, p.project_name, c.company_name
+FROM employee e
+JOIN projects p ON e.project_name = p.project_name
+JOIN companies c ON e.company_name = c.company_name;*/
+
+/*32] Employees who are also managers (assume self-join with manager_id)*/
+/*SELECT DISTINCT e.name 
+FROM employee e
+JOIN employee m ON e.id = m.manager_id;*/
+
+/*33] Find duplicate employees (except ID)*/
+/*select name, age, city, salary, designation, count(*)
+from employee
+group by name, age, city, salary, designation
+having count(*) >1;*/
+
+/*34] Delete duplicate records keeping lowest id*/
+/*DELETE e1 FROM employee e1
+JOIN employee e2 
+ON e1.name = e2.name AND e1.age = e2.age AND e1.city = e2.city 
+AND e1.salary = e2.salary AND e1.designation = e2.designation
+WHERE e1.id > e2.id;*/
+
+/*35]  Fetch only odd ID rows*/
+/*select * from employee where mod(id,2)<>0;*/
+
+/*36] Fetch only even ID rows*/
+/*select * from employee where mod(id,2)=0;*/
+
+/*37]  Create new table with data & structure*/
+/*/create table employee_copy select * from employee;*/
+/*38] Create new empty table with same structure*/
+/*CREATE TABLE employee_empty 
+SELECT * FROM employee WHERE 1=0;*/
+
+/*39] Fetch top 3 highest paid employees*/
+/*select * from employee order by salary desc limit 3;*/
+
+/*40] Find the 2nd highest salary*/
+/*select salary from (
+select distinct salary 
+from employee
+order by salary desc
+limit 1 offset 1
+) as second_highest;*/
+
+/*41] Find 3rd highest salary without LIMIT*/
+/*select salary from employee e1 
+where 2=(
+  select count(distinct e2.salary)
+  from employee e2
+  where e2.salary>e1.salary
+  );*/
+  
+  /*42] Total salary per project per company*/
+  /*select project_name, company_name, sum(salary) as total_salary
+  from employee 
+  group by project_name, company_name;*/
+  
+  /*43]  Employees earning more than others in same company (assume manager concept exists)*/
+    /*select e.name as employeename, m.name as managername, e.salary, m.salary
+    from employee e
+    join employee m on e.manager_id = m.id
+    where e.salary > m.salary;*/
+    
+    /*44] Number of employees in each project*/
+    /*select project_name, count(*) as emp_count
+    from employee 
+    group by project_name;*/
+    
+    /*45] Employees working on more than 1 project (requires another table like employee_projects)*/
+    
+    /*46]  Average salary per company*/
+   /* select company_name, avg(salary) as avg_salary
+    from employee 
+    group by company_name;*/
+    
+   /* ALTER TABLE employee 
+   ADD joining_date DATE;
+   */
+  /* UPDATE employee SET joining_date = '2021-01-15' WHERE id = 1;
+UPDATE employee SET joining_date = '2020-07-10' WHERE id = 2;
+UPDATE employee SET joining_date = '2019-03-25' WHERE id = 3;
+UPDATE employee SET joining_date = '2020-12-05' WHERE id = 4;
+UPDATE employee SET joining_date = '2022-06-01' WHERE id = 5;
+*/
+
+
+    
+    /*47] Latest joining date per company (if date_of_joining exists)*/
+ /* SELECT company_name, MAX(joining_date) AS latest_joined 
+    FROM employee 
+    GROUP BY company_name;*/
+    
+    /*48] Count of employees by designation*/
+    /*select designation, count(*) as count
+    from employee 
+    group by designation;*/
+
+     /*49] Most common project*/
+     /*select project_name from employee
+     group by project_name
+     order by count(*) desc
+     limit 1;*/
+     
+     /*50] Total salary by city*/
+ /*    select city, sum(salary) as total_salary
+     from employee group by city;*/
+     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

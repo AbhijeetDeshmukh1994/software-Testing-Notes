@@ -1,0 +1,564 @@
+Q.1. What is selenium ?
+->  Selenium is robust test automation suite that automating
+	web based application. It support multiple browser, programming
+	languages and platforms.
+
+Q.2. What are different type of selenium?
+->  Selenium WebDriver, Selenium IDE, Selenium RC, Selenium Grid.
+
+Q.3. What are some advantages of selenium?
+->  1] Selenium is open source and free.
+    2] It support multiple languages.
+	3] It support multiple browser for testing.
+	4] Using selenium IDE non programmer also write automation
+	   script.
+
+Q.4. What are some limitations of selenium?
+->  1] We cannot test desktop application.
+    2] We cannot test web services.
+	3] Creating test script in selenium, programming language
+	   knowledge is required.
+	4] We can add external libraries and tools perfoming task 
+       like logging(log4j), testing framework(testng), reading
+       from external files.	
+
+Q.5. Which all browsers/drivers are supported by Selenium 
+     Webdriver?
+Ans. Some commonly used browsers supported by selenium are 
+		1. Google Chrome - ChromeDriver
+		2. Firefox - FireFoxDriver
+		3. Internet Explorer - InternetExplorerDriver
+        4. etc
+Q.6. Can we test APIs or web services using Selenium webdriver?
+Ans. No, we cannot automate api or web services.
+
+Q.7. What are the testing type supported by Selenium WebDriver?
+Ans. Functional and regressional type support in selenium WebDriver.
+
+Q.8. What are various ways of locating an element in selenium?
+Ans. id, name, xpath, css, linkText, partialLinkText, tagName,
+     className.
+
+Q.09. How can we locate an element by only partially matching its 
+      attributes value in Xpath?
+Ans. //*[contains (@name,'user')]
+
+Q.10. How can we locate elements using their text in XPath?
+Ans. text()
+
+Q.11. What is the use of driver.get("URL") and 
+    	 driver.navigate().to("URL") command? 
+   	 Is there any difference between the two?	  
+Ans. driver.get("URL")             
+              - It wait page fully opened. 
+			  - It mainly use when we want launch the application.
+     driver.navigate().to("URL")
+	          -  It not wait page fully opened.
+			  -  It mainly use when we want launch and navigate the 
+			     application.
+	 
+Q.12. How can we type text in a textbox element using selenium?
+Ans. WebElement textField = driver.FindElement(By.xpath(""));
+     textField.sendKeys("Abhi"); 
+	 
+
+Q.13. How can we clear a text written in a textbox?
+Ans.  driver.FindElement(By.xpath("//*[@id='textField']")).clear();
+
+Q.14. How to check a checkBox in selenium? 
+Ans. 1] I can find out check box Web element. 
+     2] Then I perfom click() command.
+	 
+Q.15. How can we submit a form in selenium?
+Ans.  driver.FindElement(By.xpath("//*[@id='btn']")).submit();
+
+Q.16. Explain the difference between close and quit command.
+Ans. driver.close() ->close current browser.
+     driver.quit() -> quit all browser.
+	 
+Q.17. How to switch between multiple windows in selenium?
+Ans.  1] Set <String> allWindows = driver.getWindowHandles(); command
+      2] for(String windows : allWindows)
+          {
+             driver.switchTo.window(windows);		  
+	      }
+		  
+Q.18. What is the difference between driver.getWindowHandle() 
+      and driver.getWindowHandles() in selenium?
+Ans.  driver.getWindowHandle() -> gives single window id.	  
+      driver.getWindowHandles() -> gives muliple window id.
+	  
+Q.19. How can we move to a particular frame in selenium?
+Ans.  driver.switchTo.frame(); // frameindex/frameId/frameName
+
+Q.20. Can we move back and forward in browser using selenium?
+Ans.  driver.navigate.back();
+      driver.navigate.forward();
+
+Q.21. Is there a way to refresh browser using selenium?
+Ans.  driver.navigate.refresh();
+
+Q.22. How can we maximize browser window in selenium?
+Ans. driver.manage().window().maximize();
+
+Q.23. How can we fetch a text written over an element?
+Ans. String text = driver.FindElement(By.xpath("")).getText();
+
+Q.24. How can we find the value of different attributes like name, class,
+      value of an element?
+Ans. 
+String attributeName = driver.FindElement(By.xpath("")).getDomAttributes("value");
+
+Q.26. How to delete cookies in selenium?
+Ans. driver.manage().deleteAllCookies();
+
+Q.27. What is an implicit wait in selenium?
+Ans. 1] implicit wait means it waits some time before show the 
+        nosuch element exception.
+driver.manage().timeOuts().implicitWait(Duration.ofSeconds(10));
+
+Q.28. What is an explicit wait in selenium?
+Ans.  It apply perticular WebElement until conditions match.
+      WebDriverWait wait = new WebDriverWait(driver,10);
+   	  wait.until(ExpectedConditions.elementToBeClickable(By.id("")));
+	 
+Q.29. What are some expected conditions that can be used in Explicit 
+      waits?
+Ans. Some of the commonly used expected conditions of an element that can 
+     be used with expicit waits are 
+1. elementToBeClickable(WebElement element or By locator)
+2. visibilityOfElementLocated(By locator)
+3. attributeContains(WebElement element, String attribute, String value)
+4. alertIsPresent()
+5. titleContains(String title)
+6. titleIs(String title)
+7. textToBePresentInElementLocated(By, String)
+
+Q.30. What are the different mouse actions that can be performed?
+Ans.  click(), contextclick(), dragAnddrop(),doubleclick(),
+      moveToElement().
+	  
+Q.31. Write the code to double click an element in selenium?
+Ans.   Actions action = new Actions(driver);
+       WebElement element = driver.FindElement(By.xpath("elementId");
+ 	   action.doubleclick(element).build().perfom();
+	   
+Q.32. Write the code to right click an element in selenium?
+Ans.  Actions action = new Actions(driver);
+  	  WebElement element = driver.FindElement(By.xpath("elementId");
+	  action.contextclick(element).build().perfom();
+	  
+Q.33. How to mouse hover an element in selenium?
+Ans.  Actions action = new Actions(driver);
+  	  WebElement element = driver.FindElement(By.xpath("elementId");	  
+	  action.moveToElement(element).build().perfom();
+	  
+Q.34. How to fetch the current page URL in selenium?
+Ans.  driver.getCurrentUrl();
+
+Q.35. How can we fetch title of the page in selenium?
+Ans.  driver.getTitle();
+
+Q.36. How can we fetch the page source in selenium?
+Ans. driver.getPageSource();
+
+Q.37. How to locate a link using its text in selenium?
+Ans. using linkText() and partialLinkText().
+
+Q.38. How can we find all the links on a web page?
+Ans.  all links stored in anchor tag a.
+     List<WebElement> links = driver.FindElements(By.tagName("a");
+
+Q.39. What are some commonly encountered exceptions in selenium?
+Ans. NoSuchElementException, NoSuchFrameException, 
+     NoSuchWindowException, NoAlertPresentException,
+	 ElementNotVisibleException, etc.
+	 
+Q.40. How can we capture screenshots in selenium?
+Ans. //convert webdriver object into takescreenshot interface
+     TakesScreenshot ts = (TakesScreenshot) driver;
+	 //capture the screeshot and store temporary file
+     File sourceFile = ts.getScreenshotAs(OutputType.File);
+	 //create the file where you want to store permanently
+	 File targetFile = new File ("prject folder path");
+	 // move screenshot file sourceFile to targetFile. 
+	 sourceFile.renameTo(targetFile);
+	 
+Q.41. How to handle dropdowns in selenium?
+Ans. WebElement drpDown = driver.FindElements(By.xpath("dropdownlocator"));
+	 Select select = new Select(drpDown);
+     select.SelectByVisibleText("India");
+	 select.SelectByValue("india");
+	 select.SelectByIndex(0);
+	 
+Q.42. How to check which option in the dropdown is selected?
+Ans. WebElement drpDown = driver.FindElements(By.xpath("dropdownlocator");
+     S.O.P(drpDown.isSelected());
+	 
+Q.43. How can we check if an element is getting displayed on 
+      a web page?
+Ans.  driver.FindElement(By locator).isDisplayed();
+
+Q.44. How can we check if an element is enabled for interaction 
+      on a web page?
+Ans.  driver.FindElement(By locator).isEnabled();
+
+Q.45. What is the difference between driver.findElement() and 
+      driver.findElements() commands?
+Ans.  driver.FindElement() ->1] It gives single WebElement.
+                       2] If WebElement not found it give nosuchelementexception
+driver.FindElements() -> 1] It gives List of WebElement.	
+                         2] If WebElement not found it give empty list.
+
+Q.46. Explain the difference between implicit wait and explicit 
+      wait.?
+Ans. implicit wait 
+       It wait specific time before throwing 
+	   NoSuchElementException.
+   driver.manage().timeOuts().implicitWait(Duration.OfSeconds(10));
+	   
+     ExplicitlyWait
+       It wait specific element.  	 
+	   Explicit Wait throws TimeoutException
+	WebDriverWait wait = new WebDriverWait(10, driver); 
+    wait.until(ExpectedConditions.presenceOfElementLocated(ElemenLocator));
+
+Q.47 How to do drag and drop in selenium?
+Ans. Actions action = new Actions(driver);	 
+     action.dragAndDrop(sourceElement, targetElement).build().perfom();
+	
+Q.48. How to execute javascript in selenium?
+Ans.  JavascriptExecutor js = ((Javascriptexecutor) driver);
+      js.executeScript("{Java script code}");
+
+Q.49. How to handle alerts in selenium?
+Ans.  Alert alert = driver.switchTo().alert();	
+      alert.accept();
+      alert.dismiss();
+      alert.getText();
+      alert.sendKeys();
+
+Q.50. What is Page Object Model or POM?
+Ans. 1] Page object model is design pattern in selenium.       
+     2] Each web page of the application is represent separate Java class.
+     3] All the elements [locators] and actions [methods] stored inside
+        the class for that web pages.
+     4] It helps maintaining and reuse the code.		
+
+Example :  
+      In my project I have login page. Inside the login page       
+      I find out the webelement just like username, password and 
+      click button. 
+      
+      This WebElement I perfome action. So, I created some    
+      Methode enterUserName, enterPassword, clickBtn.
+
+      In testscript writing time. I simply called this methode. 
+
+Q.51. What are the advantages of POM?
+Ans. 
+		1. Easy to update.
+		2. Code repeat multiple time.
+		3. Improve test readable.
+		4. Structure is modular
+		5. Easy for debug.
+		6. Easy integrate with testng, maven and data driven 
+           	   
+Q.52. What is Page Factory?
+Ans. 1. Page factory is advance implementation.
+     2. It gives @FinBy annotations.
+	 3. driver.findElement(); do not need write.
+	 4. PageFactory.initElements(driver, this) in this constructor
+	    intitalize the element.
+	 5. I use page factory in my framework. It is well structure,
+        mainable and testscript.
+
+Q.53 what is testng?
+Ans. 1] TestNG is testing framework integrate selenium.
+     2] TestNg provide us assertion, reports, parallel execution, 
+        e.t.c.
+
+Q.54 What are some advantages of testNG?
+Ans. 1] parallel execution
+     2] get reports
+     3] priority methode
+     4] groupig the methods
+     5] parameter annotations
+     6] @DataProvider
+
+Q.55. What is the use of testng.xml file?
+Ans. In testng.xml file we can create test suite, create test groups, 
+     mark tests for parallel execution, add listeners and pass parameters 
+	 to test scripts.	 
+	 
+Q.56. How can we pass parameter to test script using testNG?
+Ans.  Using @Parameters annotations and parameter tag.
+
+Example :  STPCC - suite, test, parameter, classes, class.
+    <Suite name ="testsuite">
+	  <test name = "sampletest"/>
+       <parameter name ="a" value="welcome"/>
+       <Classes>
+         <Class name ="parameteriztion.test1"/>
+        </Classes>
+     </test>
+   	</Suite>
+	
+	public class A {
+	
+	@Parameters("a")
+	@Test()
+	public void main(String s)
+	{
+	  S.O.P.("The value from xml file : "+s);
+	}
+}
+
+Q.57. How can we create data driven framework using testNG?
+Ans. We achieve data driven using data provider methode.
+
+Example : - 
+          @Test(dataProviders="users")
+          public void loginTest(String uname, String pwd)
+          {
+             driver.get("browser url");
+             driver.findElement(By.xpath("username").sendKeyes(uname);
+             driver.findElement(By.xpath("password").sendKeyes(pwd);				 
+             driver.findElement(By.xpath("button").Click();	
+          }
+		  @DataProvider(name="users")
+		  public String [][] loginData()
+		  {
+		      String data [][] ={{"admin", "admin123"},
+                   			  {"admindemo", "admindemo123"}};
+			  return data;
+	      }
+		  
+Q.58. What is the use of TestNG Listeners?
+Ans  onTestFailure -> Take screenshots when test fails.
+     onTestStart   -> Log the before the start.
+     onTestSuccess -> when test passed mark in report.
+     onTestSkipped -> skip this tests.
+     onStart / onFinish -> before / after test classes.
+
+Q.59. How can we make one test method dependent on other using TestNG?
+Ans. @Test(dependsOnMethods={"preTests"})	 
+ 
+Q.60. How can we set priority of test cases in TestNG?
+Ans.  @Test(priority=1) 
+
+Q.61. What are commonly used TestNG annotations?
+Ans. The commonly used TestNG annotations are-
+@Test
+@BeforeMethod
+@AfterMethod
+@BefoerClass
+@AfterClass
+@BeforeTest
+@AfterTest
+@BeforeSuite
+@AfterSuite
+
+Q.62. What are some common assertions provided by testNG?
+Ans.  Some of the common assertions provided by testNG are
+        1. assertEquals(String actual, String expected, String message) - 
+		(and other overloaded data type in parameters)
+		2. assertNotEquals(double data1, double data2, String message) - 
+		(and other overloaded data type in parameters)
+		3. assertFalse(boolean condition, String message)
+		4. assertTrue(boolean condition, String message)
+		5. assertNotNull(Object object)
+		6. fail(boolean condition, String message)
+		7. true(String message)
+		
+Q.63. How can we run test cases in parallel using TestNG?
+Ans.  In test script use @Parameters("browser") anotations.
+      In testng xml use parameter tag.
+ 	  <parameter name="browser" value="firefox"/> 
+
+Example : 
+public class CrossBrowserTest {
+	WebDriver driver =null;
+	@Parameters("browser")
+	@Test()
+	public void launchBroser(String br)
+	{
+		if (br.equals("firefox"))
+		{
+			WebDriverManager.firefoxdriver().setup();
+			driver = new FirefoxDriver();
+		} 
+		else if (br.equals("InternetExplorer"))
+		{
+			WebDriverManager.iedriver().setup();
+			driver = new InternetExplorerDriver();
+		}
+		else if (br.equals("chrome"))
+		{
+			WebDriverManager.chromedriver().setup();
+			driver = new ChromeDriver();
+		}
+		driver.get("https://tutorialsninja.com/demo/");
+	}
+}
+
+TestNg xml :
+<suite name="parallelTesting"  parallel="tests" thread-count="5">
+ 
+  <test  name="FireFoxTest">
+  <parameter name="browser" value="firefox"/>
+      <classes>
+        <class name="parallel.CrossBrowserTest"/>
+      </classes>
+  </test> <!-- Test -->
+  
+  <test  name="InternetExplorerTest">
+  <parameter name="browser" value="InternetExplorer"/>
+      <classes>
+        <class name="parallel.CrossBrowserTest"/>
+      </classes>
+  </test> <!-- Test -->
+  
+  <test  name="ChromeTest">
+  <parameter name="browser" value="chrome"/>
+      <classes>
+        <class name="parallel.CrossBrowserTest"/>
+      </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->
+		
+Q.64. What is InvocationCount in TestNG?
+Ans.  @Test(invocationCount=5)		
+
+Q.65. How can we run a Test method multiple times in a loop 
+       (without using any data provider)?
+Ans. 1] Default priority is 0. Multiple test method have same 
+        priority.
+	 2] It execute alphabetical order.
+
+Q.66. What is the difference between soft assertion and hard 
+       assertion in TestNG?
+Ans.   1] Hard assertion - If hard assertion fails test execution 
+                           stops.
+       2] Soft Assertion - If Soft assertion fails test execution 
+                           continue.  	
+
+Q.67. How can we make sure a test method runs even if the test 
+      methods or groups on which it depends fail or get skipped?
+Ans.   @Test(alwaysRun=true)					   
+       		
+Q.68. How to scroll down a page using JavaScript in Selenium?
+Ans.     We can scroll down a page by using window.scrollBy() 
+         function.
+Example: 
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.executeScript("window.scrollBy(0, 500);"); 
+
+		
+Q.69. How to scroll down to a particular element?
+Ans.  To scroll down to a particular element on a web page, we can use 
+        the function scrollIntoView().
+Example:
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.executeScript("arguments[0].scrollIntoView();", element);
+
+Q.70. Can we enter text without using sendKeys()?
+Ans.   JavaScriptexecutor js = (JavaScriptexecutor) driver;
+	   js.executeScript("document.getElementById('Login').value=Abhijeet");
+	  
+Q.71. Explain how you will login into any site if it is showing any 
+       authentication popup for username and password?	
+Ans. WebDriverWait wait = new WebDriverWait(driver,10);
+     Alert alert = wait.until(ExpectedConditions.alertIsPresent());
+     alert.authenticateUsing( new UserAndPassword ("username", "password")); 	 
+	   
+Q.72. Explain what is Group Test in TestNG?
+Ans. In test script use @Test(groups={"Sanity"})
+     In testng xml file use 
+	   <groups>
+	      <run>
+		    <include name ="sanity"/>
+			<exclude name ="smoke"/>
+		  </run>	
+	   </groups>
+
+Q.73. How To Run Failed Test Cases Using TestNG In Selenium WebDriver
+Ans. By using “testng-failed.xml”
+
+Q.74. What are different XPath functions that you have used in your 
+      Project?
+Ans. Contains()
+     Using OR & AND
+     Start-with() function
+     Text()	 
+
+Q.75. How to click on an element which is not visible using selenium 
+       WebDriver?
+Ans.  WebElement ele = driver.findElement(By.xpath("elementId"));
+      JavascriptExecutor js = (JavascriptExecutor) driver;
+	  js.executeScript("arguments[0].click();" ele);
+	  
+Q.76. Difference between verify and assert?
+Ans.   assert -> When assert fails test execution stops.	  
+  	   verify -> When verify fails test execution continue remaining line.
+	   
+Q.77. What is the use of @FindBy annotation?
+Ans.   @FindBy is used to identify element in the Page Factory approach.
+
+Q.78. What type of tests have you automated?
+Ans. Our main focus we can do the smoke, regressional suite, sanity 
+     testing. We can do also end to end testing. Sometimes Based on 
+	 project and test time estimation.
+	 
+Q.79. How many test cases you have automated per day?
+Ans  It depend test case is complex and length.
+     I automate 2 to 3 test case per day.
+     test case is complex is very high then I automate 1.
+
+Q.80. How to clear text in the text box using Selenium WebDriver?
+Ans.  
+      WebDriver driver = new ChromeDriver();
+      driver.get("url");
+      driver.findElement(By.xpath("")).sendKeys("Abhijeet"); 	 
+	  driver.findElement(By.xpath("")).clear();
+
+Q.81. How to get an attribute value using Selenium WebDriver?
+Ans. By using getDomAttribute(value);
+ 
+Q.82. How to generate testng report in testng?
+Ans. testng.xml file it generate report.
+
+Q.83. Selenium broken Code
+Ans. 
+
+      import java.net.HttpURLConnection;
+      import java.net.URL;
+      import java.util.List;
+      import org.openqa.selenium.By;
+      import org.openqa.selenium.WebDriver;
+      import org.openqa.selenium.WebElement;
+      import org.openqa.selenium.chrome.ChromeDriver;
+	  
+	  public class BrokenLinks {
+      public static void main(String[] args) throws Exception {
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://example.com");
+        List<WebElement> links = driver.findElements(By.tagName("a"));
+        
+        for (WebElement link : links) {
+            String url = link.getAttribute("href");
+            if (url != null && !url.isEmpty()) {
+                HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
+                conn.setRequestMethod("HEAD");
+                conn.connect();
+                if (conn.getResponseCode() >= 400) {
+                    System.out.println(url + " is broken");
+                } else {
+                    System.out.println(url + " is working");
+                }
+            }
+        }
+        driver.quit();
+    }
+ }

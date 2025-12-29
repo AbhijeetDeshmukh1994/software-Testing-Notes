@@ -1,0 +1,15 @@
+01] Can tell about bdd.
+02] Can you write feature file amazon login page.
+03] In web page open link or tab how you are the automate.
+04] What is page object model?
+05] What is pollymorphisam?
+06] Which are locator use in automation?
+07] What are diff types of xpath?
+08] How use data driven testing using testng?
+09] What is maven?
+10] Can you print dropdown using selenium java
+11] What is different between findelements and findelement?
+12] which are annotations use in testng?
+13] What is priority?
+14] In web page you perfome keyboard operation tell me how?
+15] When you get null point exception and How to resolve null point        exception?

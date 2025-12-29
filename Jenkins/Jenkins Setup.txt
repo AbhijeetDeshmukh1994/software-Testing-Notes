@@ -1,0 +1,263 @@
+Step1 - go to "https://www.jenkins.io/" url 
+        click download button
+		" Download Jenkins 2.528.3 LTS for:
+          Generic Java package (.war) "
+		  click this file name and download it.
+		  
+Step2 - We required "java version 17.0.8" run cmd java -version.
+        
+		
+Step3 - Install jenkins in cmd run this command "java -jar jenkins.war --httpPort=8080".
+
+Step4 - In cmd 
+         "C:\Users\Eternity\.jenkins\secrets\initialAdminPassword"
+		 Open it → Copy password → Paste → Continue 
+		 
+Step5 -  Unlock jenkins
+         Jenkins will ask you to create admin user
+        You choose:
+        Username
+        Password
+        Email
+		
+__________________________________________________________________________
+
+In cmd we can write this things
+
+"C:\Users\Eternity\Desktop\Jenkins>mkdir sample
+
+C:\Users\Eternity\Desktop\Jenkins>dir
+ Volume in drive C has no label.
+ Volume Serial Number is F650-B863
+
+ Directory of C:\Users\Eternity\Desktop\Jenkins
+
+12/27/2025  10:48 AM    <DIR>          .
+12/27/2025  10:48 AM    <DIR>          ..
+12/27/2025  10:48 AM    <DIR>          sample
+               0 File(s)              0 bytes
+               3 Dir(s)  32,565,243,904 bytes free
+
+C:\Users\Eternity\Desktop\Jenkins>dir> output.txt
+
+C:\Users\Eternity\Desktop\Jenkins>dir
+ Volume in drive C has no label.
+ Volume Serial Number is F650-B863
+
+ Directory of C:\Users\Eternity\Desktop\Jenkins
+
+12/27/2025  10:51 AM    <DIR>          .
+12/27/2025  10:51 AM    <DIR>          ..
+12/27/2025  10:51 AM               405 output.txt
+12/27/2025  10:48 AM    <DIR>          sample
+               1 File(s)            405 bytes
+               3 Dir(s)  32,566,820,864 bytes free
+
+C:\Users\Eternity\Desktop\Jenkins>"
+
+
+
+* Create first Job in jenkins
+=============================
+
+Click new iteam
+click freestyle project 
+click okay button.
+
+Then we go configure
+Scroll down 
+go to build section and select Execute Windows batch command
+"C:\Users\Eternity\Desktop\Jenkins
+mkdir jenikns-dir
+dir> output.txt"
+click save button.
+
+Then it navigate "Selenium With Java" Job.
+Click build means it execute the job.
+If execution complete see the console output.
+Click on perticular job and click console output see console output.
+
+* Set Parameter
+================
+
+In cmd we paramerised name -
+
+"C:\Users\Eternity\Desktop\Jenkins>SET first_name=Abhijeet
+
+C:\Users\Eternity\Desktop\Jenkins>echo %first_name%
+Abhijeet
+
+C:\Users\Eternity\Desktop\Jenkins>"
+
+In jenkins we can use parameter
+Now click the job
+then we configure
+go to the build section
+select 'Execute Windows batch command'
+
+"C:\Users\Eternity\Desktop\Jenkins
+SET directory=jenkins1
+SET output-file=output2 
+mkdir %directory%
+dir> %output-file%.txt"
+write down this 
+click appy and save.
+It navigate SeleniumWithJava Job
+then go to 'Today #1 10:56 A' text.
+click the console outputs.
+========================================================================
+
+* How to Parameterize Jenkins Job?
+
+We go general and click "This project is parameterized".
+then select "add parameter"
+1] choose "String Parameter".
+
+Name - output-directory
+Default Value - Selenium Academy
+
+Click "Add Parameter".
+
+2] choose "String Parameter".
+
+Name -> output-directory-New
+Default Value -> Selenium Academy New
+
+click apply button.
+
+In 'Build Steps'
+
+Execute Windows batch command
+
+"cd C:\Users\Eternity\Desktop\Jenkins
+mkdir %output-directory%
+dir > %output-file%.txt"
+
+then apply and save.
+run build
+see the console output.
+
+choice parameter
+Name - browser
+Choices -
+         chrome
+		 firefox 
+		 internet explorer
+		 
+Execute Windows batch command
+
+"cd C:\Users\Eternity\Desktop\Jenkins
+mkdir %output-directory%
+dir > %output-file%.txt
+echo %browser%"
+
+Go to 'Build with Parameters'
+       click Build.
+==========================================================================
+* How to Run Automation Tests in Jenkins?
+
+Create new job
+Name - Selenium Test Script Run
+select freestyle project
+click OK button
+scroll build section
+click +Add build step
+select 'Execute Windows batch command'
+"cd /d D:\WorkSpace\PracticeSeleniumWithJava
+mvn clean test -Dtest=SearchFunctionality
+"
+Apply and save button.
+click build now 
+==========================================================================
+
+* How to Parameterize Browser and URL in Jenkins?
+
+Job → Configure → General section
+click This project is parameterized
+click on Add parameter
+choose Choose Parameter
+1]
+		Name - browser
+		Choices -
+				chrome
+				firefox
+				edge 
+		
+2] 	
+        Name - url
+		Choices -
+				chrome
+				firefox
+				edge	
+				
+		then click Apply and save 
+		click build parameter		
+        Now we go 'Project Selenium Test Script Run'.
+        Show the the browser option and url option.
+        Select the bowser and url hit the build button.
+
+ click advance and select 'Use custom workspace'.       		
+  In 'Execute Windows batch command'
+  "cd /d D:\WorkSpace\PracticeSeleniumWithJava
+mvn clean test -Dtest=SearchFunctionality -Dbrowser=%browser%". 
+
+"D:\WorkSpace\PracticeSeleniumWithJava" copy this path and paste
+custome directory.
+
+In 'Execute Windows batch command'
+"mvn clean test -Dtest=SearchFunctionality -Dbrowser=%browser%"
+
+Now select browser
+click buld now.
+==========================================================================
+
+* 8 - Run Test Cases from Github using Jenkins?
+Ans. 
+       Create New Freestyle job
+	   Go to sorce code magagement section select Github
+	   In repository
+	   Open github "https://github.com/AbhijeetDeshmukh1994/PracticeLSeleniumWithJava.git"
+	   copy url and paste it Repository URL.
+	   In build section I select 'Execute Windows batch command'.
+	   
+	   "cd %WORKSPACE%
+mvn clean test -Dtest=OrangeHRM* -Dbrowser=chrome
+" save and apply.
+	   
+
+ 
+  
+
+
+	   
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+        		

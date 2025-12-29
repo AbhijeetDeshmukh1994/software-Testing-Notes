@@ -1,0 +1,12 @@
+1. Tell about yours framework?
+2. How do you trigger regression test script and how do you manage them
+   repository?
+3. What are the challenges do you have in automation testing?
+4. Which locator you choose for automation testing.
+5. Difference between xpath and css.
+6. Difference findelement and findelements
+7. What changes you perfome before starting execution your framework.
+8. What do you mean by bdd?
+9. Which are differance components in bdd?
+10. How test check boxes in this url "https://int.zigzag.lk/collections/party-wear-1" ?
+11.   

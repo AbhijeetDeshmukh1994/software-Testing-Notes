@@ -1,0 +1,4 @@
+1] Tell me about your roles and responsibilities.
+2] Their is element on web page try to automate by clicking. By its not
+   happen. How did you resolve it?
+3]    

@@ -1,0 +1,5 @@
+Q.1. Tell me about yourself?
+Q.2. Which automation framework you have to use it?
+Q.3. Where you apply Opps in your concept apply in your framework?
+Q.4. Can you explain folder structure in your framework?
+Q.5. 

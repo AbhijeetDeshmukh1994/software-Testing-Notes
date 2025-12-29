@@ -1,0 +1,10 @@
+1. Tell me about yourself.
+2. Tell me structure about framework.
+3. How do run our automation?
+4. Can you tell me about stage ci / cd ? basics devops[build, deploy, stage]
+5. Lets say you upload file using selenium java how do you do that in 
+   framework.
+6. Scroll in page how do you handle about it.
+->   Javascriptexecutor js = (Javascriptexecutor) driver;
+     js.executescript("window.scrollBy(0.500)");
+
